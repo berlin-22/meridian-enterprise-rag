@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Verify lockfile
+        run: uv lock --check
+
+      - name: Run unit tests
+        run: uv run python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run integration tests
+        run: uv run python -m unittest tests/integration/test_generation_flow.py tests/integration/test_generation_evaluator.py -v

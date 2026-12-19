@@ -1,0 +1,36 @@
+[project]
+name = "meridian-enterprise-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "berlin-22", email = "gunag4659@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastapi>=0.168.0",
+    "httpx>=0.28.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-docx>=1.2.0",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "uvicorn[standard]>=0.57.0",
+]
+
+[project.scripts]
+meridian-enterprise-rag = "meridian_enterprise_rag.api.app:run"
+meridian-ingest = "meridian_enterprise_rag.ingestion.pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "datasets>=5.2.0",
+    "openai>=3.74.1",
+    "ragas>=0.4.4",
+]

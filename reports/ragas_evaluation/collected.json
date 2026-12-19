@@ -1,0 +1,1107 @@
+[
+  {
+    "question_id": "EVAL-SEM-001",
+    "category": "semantic_retrieval",
+    "difficulty": "easy",
+    "role_used": "FINANCE_CONTROLLER",
+    "is_refusal_case": false,
+    "user_input": "How long does a monthly subscriber have to ask for a refund after being charged?",
+    "raw_question": "How long does a monthly subscriber have to ask for a refund after being charged?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=8 | access_level=INTERNAL]\n8. Cancellation Policy\n\nMonthly subscriptions may be cancelled with 30 calendar days written notice. Cancellation takes effect at the end of the notice period, and the customer remains billed for vehicles in service until that date. Monthly customers may cancel immediately, but the notice period charge is still payable.\n\nAnnual subscriptions cannot be cancelled mid-term. The customer may request a refund under Section 7.1 within 30 calendar days of the charge. After that point, the subscription continues to the end of the annual term and then does not renew if notice has been given at least 30 days before renewal.\n\nOn cancellation, the customer may export telemetry and maintenance history for 60 days. After 60 days, the customer account is closed and data is handled under the retention schedule in MMT-SEC-005. Enterprise customers may negotiate a different export period in their order form.",
+      "[Evidence 2 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\nAttribute | Detail\nDocument and section | MMT-CSB-004, version 4.0, Section 7.1\nPrevious value | 14 calendar days from the charge date for monthly plans (version 3.2)\nUpdated value | 10 calendar days from the charge date for monthly plans (version 4.0). The annual plan window of 30 calendar days is unchanged and was introduced in version 3.2\nEffective date | 1 March 2026\nReason for change | Refund requests on monthly charges were frequently submitted after the customer had already used the vehicles for two or more billing cycles. The shorter window reduces disputed refunds and aligns the window with the Day 10 payment notice in Section 6 of MMT-CSB-004\nIs the historical value still applicable? | Yes, for charges dated before 1 March 2026. A refund request for a monthly charge made on or before the charge date plus 14 days, where the charge itself is dated before 1 March 2026, is assessed against the 14-day window. Charges dated on or after 1 March 2026 use the 10-day window\n\nCHG-003: Support transcript retention\n\nAttribute | Detail\nDocument and section | MMT-SEC-005, version 3.1, Section 6\nPrevious value | 24 months from ticket closure (version 3.0)\nUpdated value | 18 months from ticket closure (version 3.1)\nEffective date | 1 June 2026\nReason for change | The Data Protection Working Group concluded that 18 months is sufficient for quality review and dispute handling and reduces the volume of personal data held. The change applies to transcripts created on or after 1 June 2026\nIs the historical value still applicable? | Yes. Transcripts created before 1 June 2026 are retained for 24 months from creation and must be deleted no later than that date. A legal hold, if one exists, overrides both periods under Section 6 of MMT-SEC-005\n\nCHG-004: CHG-ERR-17 escalation threshold",
+      "[Evidence 3 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=5.2 | access_level=INTERNAL]\n5.2 Billing cycles\n\nCustomers may choose a monthly or an annual billing cycle. Monthly billing is charged on the anniversary day of the subscription start date. If the anniversary falls on a day that does not exist in a given month, the charge is taken on the last day of that month. Annual billing is charged once per year in advance and includes a discount equal to two months free, so an annual customer pays for ten months of the plan price for each twelve-month term. Annual invoices are issued thirty days before renewal.\n\nThe number of billable vehicles is measured on the first day of each billing period. Vehicles added mid-period are charged pro rata from the date of registration. Vehicles that are set to RETIRED during the period receive a credit pro rata from the retirement date.",
+      "[Evidence 4 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=7.1 | access_level=CONFIDENTIAL]\n7.1 Refund eligibility\n\nVersion 4.0 of this SOP, effective 1 March 2026, changed the monthly refund window from 14 calendar days to 10 calendar days from the date of the charge. Refund requests for charges made before 1 March 2026 are assessed against the window in force on the charge date, as set out in MMT-CHG-006.\n\nPlan type | Refund window | Refund basis | Standard exclusions\nMonthly, any plan | 10 calendar days from the charge date | Full charge for the billing period | Usage already consumed in a prior period; vehicle registrations that have been dispatched\nAnnual, any plan | 30 calendar days from the charge date | Pro rata for unused whole months, less an administrative fee of USD 150 | Charges more than 30 days old; discounts already redeemed\n\nRefund requests must include the invoice number, the reason, and, where applicable, the vehicle identifiers concerned. Requests for refunds linked to a service outage are assessed under Section 7.2.",
+      "[Evidence 5 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=7.3 | access_level=CONFIDENTIAL]\n7.3 Refund approval limits\n\nRefund amount (USD) | Approver\nUp to 250 | Support Lead\n251 to 2,000 | Billing Manager\nAbove 2,000 | Finance Controller\n\nA refund must not be split to remain within an approval limit. Refunds for suspected fraud or for accounts under review by the Security and Compliance Office require the Finance Controller regardless of amount."
+    ],
+    "response": "A monthly subscriber has 10 calendar days from the charge date to request a refund for charges on or after 1 Mar 2026; for charges dated before that, the window is 14 calendar days [MMT‑CSB‑004 | 7.1] [MMT‑CHG‑006 | 3].",
+    "reference": "For monthly plans, a refund request must be made within 10 calendar days of the charge date for charges dated on or after 1 March 2026. Charges dated before 1 March 2026 are assessed against the earlier 14-day window.",
+    "expected_source_documents": [
+      "MMT-CSB-004 v4.0, Section 7.1",
+      "MMT-CHG-006 v1.6, CHG-002"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "5.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "7.1",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "7.3",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 2228.02
+  },
+  {
+    "question_id": "EVAL-SEM-002",
+    "category": "semantic_retrieval",
+    "difficulty": "medium",
+    "role_used": "FLEET_ANALYST",
+    "is_refusal_case": false,
+    "user_input": "If the battery modules in one vehicle are running at very different temperatures, what happens to that vehicle's status?",
+    "raw_question": "If the battery modules in one vehicle are running at very different temperatures, what happens to that vehicle's status?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=4 | access_level=INTERNAL]\n4. Battery Monitoring\n\nEach vehicle reports battery telemetry at 30-second intervals when in motion or charging and at 15-minute intervals when parked. Each battery pack contains four modules, numbered M1 through M4, with eight temperature sensors and twelve voltage-monitoring channels per module. The pack reports state of charge (SoC), state of health (SoH), and the temperature spread across modules.",
+      "[Evidence 2 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=7 | access_level=INTERNAL]\n7. Warehouse Procedures\n\nThe central warehouse at Kestrel Point operates two receiving windows per day, at 08:30 and 14:00. Deliveries outside these windows require the Warehouse Supervisor's approval. Each received pallet is labelled with a receiving number in the format RCV-YYYYMMDD-NNN and scanned into the inventory system before it is moved to a storage location. Storage locations use the format AISLE-BAY-LEVEL, for example C04-12-2.\n\nBattery modules are stored in the restricted bay, with a maximum of 40 modules per bay and a state-of-charge target between 30% and 50% for storage longer than 14 days. The restricted bay is inspected daily by a Warehouse Operative, and any temperature reading outside the range of 5 to 35 degrees Celsius must be reported to the Warehouse Supervisor immediately.\n\nPaper stock count sheets (form INV-FORM-PAPER) were deprecated on 15 January 2026 and must not be used for any stock count. Counts are recorded on handheld scanners that write directly to the inventory system. Any reference to INV-FORM-PAPER in older training materials is superseded.",
+      "[Evidence 3 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=8 | access_level=INTERNAL]\n8. Damaged Inventory Handling\n\nAny item found damaged on receipt, during storage, or during issue must be moved to the quarantine area and given status DMG. The Warehouse Supervisor records the damage type, the quantity, the probable cause, and photographs in the damage register. Damaged battery modules are handled as hazardous material and must be moved to the battery quarantine cage within 30 minutes of discovery.\n\nDisposal of DMG stock depends on its value. Items with a book value up to USD 500 may be written off by the Warehouse Supervisor. Items valued from USD 501 to USD 5,000 require Procurement Manager approval. Items above USD 5,000, and all battery modules regardless of value, require Director of Operations approval and an entry in the write-off register reviewed by the Finance Controller. Damaged items may be returned to the supplier for credit under the supplier agreement; a return claim must be raised within 14 calendar days of discovery.",
+      "[Evidence 4 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=4.2 | access_level=CONFIDENTIAL]\nClassification: CONFIDENTIAL (threshold values only; alert description is INTERNAL).\n\nEV-BAT-204 is the battery module temperature imbalance alert. It is raised when the difference between the hottest and coldest battery module temperature in a single pack exceeds 6.0 degrees Celsius for five consecutive minutes. The alert is raised regardless of whether the vehicle is driving, charging, or parked, although the response differs by state. A reading above 6.0 degrees Celsius that clears within five minutes does not raise the alert but is logged for trend analysis.\n\nWhen EV-BAT-204 is raised, the vehicle status changes to DEGRADED, and the dispatch system prevents new route assignments that exceed 40 kilometres of range without a technician review. The Fleet Analyst opens a P2 work order (see Section 7) using the VEH-MNT-302 family for a thermal inspection. If the imbalance exceeds 9.0 degrees Celsius at any time, the alert is upgraded to a P1 safety incident, the vehicle is set to QUARANTINED, and the on-duty Maintenance Engineering Lead is paged immediately.\n\nExample: vehicle MMV-WBR-010553 reports a module M3 temperature 6.8 degrees Celsius above the pack average for seven minutes during a highway run. EV-BAT-204 is raised at minute five. The vehicle moves to DEGRADED, the dispatch lock prevents a new long-range assignment, and a P2 thermal inspection is created. Because the peak spread stayed below 9.0 degrees Celsius, the vehicle is not quarantined.",
+      "[Evidence 5 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=2 | access_level=INTERNAL]\n2. Spare-Parts Categories and Product Codes\n\nAll stock items are classified into one of seven categories. Each stock-keeping unit (SKU) has a code in the format <category>-<type>-<model or variant>. Category codes are fixed. Model variants reflect the vehicle platform or connector standard the part supports, such as E210 for the 210-series commercial vehicle platform.\n\nCategory | Code prefix | Examples of SKU | Stock holding location\nBrakes | BRK | BRK-PAD-E210 (brake pad set, front), BRK-DSC-E210 (brake disc, front) | Central warehouse and depot stores\nBattery modules | BAT | BAT-MOD-48K (48 kWh module), BAT-BMS-02 (balancing board) | Central warehouse only; restricted bay\nCharging connectors | CHG | CHG-CON-CCS2 (CCS2 connector assembly), CHG-CAB-50 (50 kW charge cable) | Central warehouse and Charging Network stores\nTyres | TIR | TIR-EV-19 (19-inch EV tyre), TIR-EV-17 (17-inch EV tyre) | Depot stores\nHigh-voltage cabling | PWR | PWR-CAB-HV3 (HV cable, 3 metre), PWR-CON-HV (HV connector) | Central warehouse\nSensors | SEN | SEN-TMP-07 (module temperature sensor), SEN-VLT-12 (voltage channel board) | Central warehouse\nFilters and consumables | FLT | CAB-FLT-E2 (cabin filter, E2 platform), FLT-COL-5L (coolant concentrate, 5 L) | Depot stores\n\nBattery modules (BAT category) are high-value and hazardous. They are held in a restricted bay with separate fire-suppression and temperature monitoring. Only Warehouse Supervisors and Maintenance Engineering Leads may authorize a BAT item to leave the restricted bay."
+    ],
+    "response": "When the temperature spread between the hottest and coldest battery modules exceeds 6 °C for five consecutive minutes, the EV‑BAT‑204 alert is raised and the vehicle’s status changes to **DEGRADED**; dispatch then blocks long‑range assignments until a technician reviews it. If the imbalance ever exceeds 9 °C, the alert is upgraded to a P1 safety incident and the vehicle is set to **QUARANTINED**【MMT-FLT-002 | 4.2】.",
+    "reference": "When the temperature difference between the hottest and coldest battery module exceeds 6.0 degrees Celsius for five consecutive minutes, alert EV-BAT-204 is raised and the vehicle status changes to DEGRADED. If the imbalance exceeds 9.0 degrees Celsius at any time, the vehicle is set to QUARANTINED.",
+    "expected_source_documents": [
+      "MMT-FLT-002 v3.0, Section 4.2",
+      "MMT-FLT-002 v3.0, Section 8"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "4",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "4.2",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 20585.5
+  },
+  {
+    "question_id": "EVAL-SEM-003",
+    "category": "semantic_retrieval",
+    "difficulty": "medium",
+    "role_used": "SUPPORT_AGENT",
+    "is_refusal_case": false,
+    "user_input": "During a confirmed major service interruption, how quickly must customers be told what is happening and how often are they updated?",
+    "raw_question": "During a confirmed major service interruption, how quickly must customers be told what is happening and how often are they updated?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=9 | access_level=INTERNAL]\n9. Service Outage Communication\n\nCustomers must be informed of service outages promptly and consistently. The incident commander, in coordination with the Customer Support Lead, is responsible for communication. Messages must not speculate about cause, must not blame a third party, and must not promise a restoration time unless the Engineering incident lead has confirmed it.\n\nCommunication | Timing | Channel\nInitial status notice | Within 15 minutes of a P1 incident being confirmed | Public status page; email to affected accounts\nProgress updates | Every 30 minutes until restored | Status page; in-app banner\nRestoration notice | Within 2 hours of restoration | Status page; email to affected accounts\nPost-incident summary | Within 5 business days | Email to affected accounts; summary stored in the incident register\n\nPost-incident summaries must include the start and end times, the affected services, the number of affected vehicles or connectors, the customer-facing impact, the root cause where known, and corrective actions. Summaries must not reveal internal diagnostic parameters, which are CONFIDENTIAL under MMT-FLT-002, Section 9.",
+      "[Evidence 2 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=8 | access_level=INTERNAL]\n8. Escalation Procedures\n\nEscalation exists to move problems to people with the authority or expertise to resolve them within a required time. Every department must maintain an escalation path that is published in its departmental manual. The company-wide default escalation levels are below. Departmental manuals may define shorter response times, but may not lengthen the times stated here.\n\nLevel | Who | Trigger | Response expectation\nL1 | Front-line analyst or agent | Any operational issue within normal scope | Acknowledge within 1 hour during working hours\nL2 | Department Lead or senior specialist | Issue not resolved within the L1 target, or a cross-department dependency | Decision or action within 4 business hours\nL3 | Director of the relevant function | Safety risk, customer-visible outage, regulatory exposure, or unresolved L2 issue after 1 business day | Named owner and plan within 1 business day\nExecutive | Chief Operating Officer | Company-level impact, legal exposure, or data-protection incident | Immediate notification; decision as required\n\nAny employee who observes a safety risk to a driver, technician, or member of the public must stop the affected activity, notify the on-duty supervisor, and log an L3 safety report. Employees are protected from detriment for raising a safety concern in good faith. Concerns about conduct or misconduct should be raised with the HR Partner or through the anonymous ethics line described in the company ethics code.\n\nNote: This handbook is a synthetic document created for RAG system testing. It does not describe any real company.",
+      "[Evidence 3 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=8 | access_level=INTERNAL]\n8. Cancellation Policy\n\nMonthly subscriptions may be cancelled with 30 calendar days written notice. Cancellation takes effect at the end of the notice period, and the customer remains billed for vehicles in service until that date. Monthly customers may cancel immediately, but the notice period charge is still payable.\n\nAnnual subscriptions cannot be cancelled mid-term. The customer may request a refund under Section 7.1 within 30 calendar days of the charge. After that point, the subscription continues to the end of the annual term and then does not renew if notice has been given at least 30 days before renewal.\n\nOn cancellation, the customer may export telemetry and maintenance history for 60 days. After 60 days, the customer account is closed and data is handled under the retention schedule in MMT-SEC-005. Enterprise customers may negotiate a different export period in their order form.",
+      "[Evidence 4 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\nAttribute | Detail\nDocument and section | MMT-FLT-002, version 3.0, Section 5.2 and Section 6\nPrevious value | Three CHG-ERR-17 occurrences in a rolling 24-hour period triggered automatic P2 ticket creation and connector MAINTENANCE state (version 2.2)\nUpdated value | More than five occurrences in a rolling 24-hour period (version 3.0). The retry procedure of two retries at 60-second intervals is unchanged\nEffective date | 1 April 2026\nReason for change | Analysis of the 2025 charger fleet showed that three occurrences frequently reflected transient cable-seating issues that resolved on retry. The higher threshold reduced unnecessary connector maintenance without increasing unresolved faults\nIs the historical value still applicable? | Yes, for events recorded before 1 April 2026. Connector maintenance decisions taken under the threshold of three remain valid and are not reversed. Events from 1 April 2026 onward use the threshold of five\n\nCHG-005: Paper stock count sheets deprecated\n\nAttribute | Detail\nDocument and section | MMT-INV-003, version 2.2, Section 7; confirmed in version 2.3, Section 7\nPrevious value | Stock counts could be recorded on paper form INV-FORM-PAPER and later entered into the system\nUpdated value | Paper count sheets are deprecated. All counts are recorded on handheld scanners that write directly to the inventory system\nEffective date | 15 January 2026\nReason for change | Transcription errors on paper sheets were the leading cause of inventory variances in 2025. Direct scanning removed the transcription step\nIs the historical value still applicable? | No. Count sheets created before 15 January 2026 are retained as records, but any reference to INV-FORM-PAPER in training or procedure material is superseded and should be removed",
+      "[Evidence 5 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=1 | access_level=INTERNAL]\n1. Purpose and Scope\n\nThis SOP sets out how Meridian Mobility Technologies receives, classifies, prioritises, and resolves customer support tickets, and how it manages subscriptions, billing, payment failures, refunds, cancellations, and service outage communication. It applies to all Customer Support and Billing and Finance staff, and to Customer Success Managers when they act on a customer account.\n\nCustomers are commercial fleet operators. A support ticket is often urgent because a vehicle or charger is preventing revenue. Agents should therefore resolve operational issues quickly and accurately, and should never let a commercial question delay a safety or availability issue. When a ticket involves both, the safety or availability issue takes priority."
+    ],
+    "response": "Customers must receive an initial status notice within 15 minutes of a confirmed P1 service interruption, and then be given progress updates every 30 minutes until the service is restored. [MMT‑CSB‑004 | 9]",
+    "reference": "An initial status notice must be published within 15 minutes of a P1 incident being confirmed, progress updates are issued every 30 minutes until service is restored, and a restoration notice is issued within 2 hours of restoration.",
+    "expected_source_documents": [
+      "MMT-CSB-004 v4.0, Section 9"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "9",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 5759.57
+  },
+  {
+    "question_id": "EVAL-SEM-004",
+    "category": "semantic_retrieval",
+    "difficulty": "medium",
+    "role_used": "PROCUREMENT_OFFICER",
+    "is_refusal_case": false,
+    "user_input": "How does the company decide the stock level at which a new spare-parts order should be placed?",
+    "raw_question": "How does the company decide the stock level at which a new spare-parts order should be placed?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=1 | access_level=INTERNAL]\n1. Purpose and Scope\n\nThis policy governs how Meridian Mobility Technologies holds, replenishes, purchases, stores, and reconciles spare parts used in fleet maintenance and charging station repair. It applies to all stock held at the Kestrel Point central warehouse, at the Northfield Riverside and Westbridge depot stores, and at any consignment location operated under a supplier agreement.\n\nThe policy exists for two reasons. First, vehicles and connectors that are waiting for a part are unavailable to customers, so stock levels directly affect the availability metric in MMT-FLT-002. Second, spare parts are a material cost, and unapproved or poorly planned purchases create waste and audit exposure. The thresholds, limits, and procedures below balance those two concerns.",
+      "[Evidence 2 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.3 | access_level=INTERNAL]\n4.3 What happens when stock falls below the threshold\n\nThe escalation sequence depends on how far stock has fallen below the minimum threshold. When an SKU falls below its minimum threshold, the inventory system sets the SKU to LOW and creates a replenishment task for the Procurement Officer. The Procurement Officer must raise a purchase order within one business day unless a supply hold is recorded. If stock falls below 50% of the minimum threshold, the SKU is set to CRITICAL. The Procurement Manager is notified immediately, and an emergency purchase may be raised with the approval limits in Section 6 applying one level higher than normal for the purchase value. For BRK-PAD-E210, a stock level below 15 units is CRITICAL.\n\nA CRITICAL Criticality A item that blocks a customer vehicle triggers an L2 escalation under MMT-OPS-001, Section 8, and the Maintenance Engineering Lead is informed so that affected vehicles can be prioritised.",
+      "[Evidence 3 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4 | access_level=INTERNAL]\n4. Minimum Stock Thresholds and Reorder Points\n\nEach SKU has two planning values. The minimum stock threshold is the level below which the SKU is flagged LOW in the inventory system. The reorder point (ROP) is the stock level at which a replenishment purchase order must be raised. For most SKUs the two values are set equal, so that the LOW flag and the reorder trigger occur at the same moment.\n\nThe reorder point is calculated as follows:\n\nROP = (average daily usage in units multiplied by supplier lead time in days) + safety stock in units\n\nAverage daily usage is calculated over the trailing 90 days, excluding periods where the item was on a supply hold. Supplier lead time is the contracted number of calendar days from purchase order issue to goods receipt at the Kestrel Point warehouse, as recorded in the supplier master. Safety stock is set by the Procurement Manager based on the criticality classification of the SKU. Criticality A items (safety-relevant or vehicle-immobilising) carry safety stock equal to 33% of their lead-time demand. Criticality B items carry 20%. Criticality C items carry 10%.",
+      "[Evidence 4 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.2 | access_level=INTERNAL]\n4.2 Summary of current thresholds\n\nSKU | Criticality | Minimum threshold (units) | Reorder point (units) | Supplier lead time (days)\nBRK-PAD-E210 | A | 30 | 30 | 8\nBRK-DSC-E210 | A | 12 | 12 | 10\nBAT-MOD-48K | A | 4 | 4 | 35\nCHG-CON-CCS2 | B | 18 | 18 | 14\nTIR-EV-19 | B | 40 | 48 | 12\nSEN-TMP-07 | A | 60 | 60 | 21\nCAB-FLT-E2 | C | 50 | 50 | 5\n\nFor TIR-EV-19 the reorder point is higher than the minimum threshold because the supplier applies a minimum order quantity of 24 units, and the Procurement Manager has approved a reorder point that allows a full order to be placed before stock falls below the threshold.",
+      "[Evidence 5 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=5.1 | access_level=INTERNAL]\n5.1 Supplier evaluation\n\nSuppliers are evaluated annually and when a new supplier is onboarded. The evaluation score is out of 100 and is calculated from four weighted criteria. Quality accounts for 35 points, measured by incoming inspection failure rate. Delivery accounts for 25 points, measured by on-time-in-full percentage. Price accounts for 25 points, measured by variance from the contracted unit price. Compliance accounts for 15 points, measured by completeness of certification, insurance, and data-protection documentation.\n\nA supplier must score at least 70 to remain on the approved supplier list. A score between 60 and 69 places the supplier on a 90-day improvement plan. A score below 60 requires the Procurement Manager to remove the supplier from the approved list and to source an alternative for all affected SKUs. Battery module suppliers (BAT category) must additionally hold a current UN 38.3 transport test summary and are evaluated every six months rather than annually."
+    ],
+    "response": "The company sets the reorder point (the stock level that triggers a new purchase order) by calculating:\n\n- **ROP = (average daily usage × supplier lead time) + safety stock**  \n  – Average daily usage is the trailing‑90‑day consumption, excluding any supply‑hold periods.  \n  – Supplier lead time is the contracted calendar days from PO issue to receipt at the Kestrel Point warehouse.  \n  – Safety stock is determined by the SKU’s criticality: 33 % of lead‑time demand for Criticality A items, 20 % for B, and 10 % for C. [MMT-INV-003 | 4]\n\nFor most SKUs the ROP equals the minimum stock threshold, so the “LOW” flag and the purchase trigger occur simultaneously; exceptions occur when a supplier’s minimum order quantity forces a higher ROP (e.g., TIR‑EV‑19). [MMT-INV-003 | 4.2]",
+    "reference": "The reorder point equals average daily usage in units multiplied by supplier lead time in days, plus safety stock in units. Safety stock is set by criticality: 33% of lead-time demand for Criticality A, 20% for Criticality B, and 10% for Criticality C.",
+    "expected_source_documents": [
+      "MMT-INV-003 v2.3, Section 4"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-INV-003",
+        "section": "1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "5.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 3379.65
+  },
+  {
+    "question_id": "EVAL-SEM-005",
+    "category": "semantic_retrieval",
+    "difficulty": "medium",
+    "role_used": "SUPPORT_AGENT",
+    "is_refusal_case": false,
+    "user_input": "What happens to an employee's annual leave that they have not taken by the end of the leave year?",
+    "raw_question": "What happens to an employee's annual leave that they have not taken by the end of the leave year?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=4.1 | access_level=INTERNAL]\n4.1 Leave entitlements\n\nLeave type | Annual entitlement | Notice required | Approver\nAnnual leave | 20 working days | 5 working days for leave of 1 to 3 days; 10 working days for leave of 4 or more days | Department Lead\nSick leave | 10 working days | Same day notification to manager; medical certificate for absences longer than 2 consecutive days | Department Lead\nCasual leave | 6 working days | 1 working day | Department Lead\nParental leave | 26 weeks paid, per company parental policy | Minimum 30 days written notice where planned | HR Partner\nCompensatory leave | Granted for approved weekend or public-holiday emergency work at 1.5 days per day worked | Request within 30 days of the work | Department Lead\n\nAnnual leave that is not used by 31 March of the following year lapses, except where a Department Lead has approved carry-forward of up to five days in writing. Carry-forward approvals must be recorded in the HR portal before 31 December.",
+      "[Evidence 2 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=8 | access_level=INTERNAL]\n8. Cancellation Policy\n\nMonthly subscriptions may be cancelled with 30 calendar days written notice. Cancellation takes effect at the end of the notice period, and the customer remains billed for vehicles in service until that date. Monthly customers may cancel immediately, but the notice period charge is still payable.\n\nAnnual subscriptions cannot be cancelled mid-term. The customer may request a refund under Section 7.1 within 30 calendar days of the charge. After that point, the subscription continues to the end of the annual term and then does not renew if notice has been given at least 30 days before renewal.\n\nOn cancellation, the customer may export telemetry and maintenance history for 60 days. After 60 days, the customer account is closed and data is handled under the retention schedule in MMT-SEC-005. Enterprise customers may negotiate a different export period in their order form.",
+      "[Evidence 3 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=3.1 | access_level=INTERNAL]\n3.1 Pre-start and first-week tasks\n\nPeople Operations creates the employee record and issues the employee number (format EMP-YYYY-NNNN) at least five business days before the start date.\n\nIT Platform provisions the corporate laptop, email account, and identity-provider account within two business days of the start date.\n\nThe hiring manager requests role-based system access through the internal service desk using the access request form described in MMT-SEC-005, Section 3.\n\nThe new employee completes mandatory security awareness training within five business days of the start date. Access to CONFIDENTIAL systems is not granted until this training is recorded as complete.\n\nThe new employee completes the company safety induction for their depot within the first week.",
+      "[Evidence 4 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=5.2 | access_level=INTERNAL]\n5.2 Billing cycles\n\nCustomers may choose a monthly or an annual billing cycle. Monthly billing is charged on the anniversary day of the subscription start date. If the anniversary falls on a day that does not exist in a given month, the charge is taken on the last day of that month. Annual billing is charged once per year in advance and includes a discount equal to two months free, so an annual customer pays for ten months of the plan price for each twelve-month term. Annual invoices are issued thirty days before renewal.\n\nThe number of billable vehicles is measured on the first day of each billing period. Vehicles added mid-period are charged pro rata from the date of registration. Vehicles that are set to RETIRED during the period receive a credit pro rata from the retirement date.",
+      "[Evidence 5 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=5 | access_level=INTERNAL]\n5. Employee Information Updates\n\nEmployees must keep their personal and emergency-contact information current. Changes to legal name, residential address, bank account for salary payment, or emergency contact must be submitted through the HR portal using form HR-FRM-07 within 14 calendar days of the change. Bank account changes require a verification step: the employee must confirm the change through the registered mobile number, and People Operations will not process a bank change that has not been verified.\n\nChanges to dependents for insurance purposes must be submitted within 30 days of the qualifying event. Employees must not share their employee number, date of birth, or government identifiers with colleagues through chat, email, or shared documents. Requests from external parties for employee information must be referred to People Operations; no employee information may be released to an external party without written approval from the HR Partner and, where data protection applies, Legal and Compliance."
+    ],
+    "response": "Annual leave not taken by 31 March of the following year is forfeited (it lapses), unless a Department Lead has given written approval to carry forward up to five days, with that approval recorded in the HR portal by 31 December. [MMT-OPS-001 | 4.1]",
+    "reference": "Annual leave not used by 31 March of the following year lapses, except where a Department Lead has approved carry-forward of up to five days in writing. Carry-forward approvals must be recorded in the HR portal before 31 December.",
+    "expected_source_documents": [
+      "MMT-OPS-001 v4.1, Section 4.1"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "4.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "3.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "5.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "5",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 3025.91
+  },
+  {
+    "question_id": "EVAL-KEY-001",
+    "category": "exact_keyword_identifier",
+    "difficulty": "easy",
+    "role_used": "CHARGING_ENGINEER",
+    "is_refusal_case": false,
+    "user_input": "What does alert code CHG-ERR-17 mean, and when is a connector put into MAINTENANCE status because of it?",
+    "raw_question": "What does alert code CHG-ERR-17 mean, and when is a connector put into MAINTENANCE status because of it?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=6 | access_level=INTERNAL]\n6. Alert Code Reference\n\nThe following table lists the alert codes most frequently referenced in this manual and in operational tickets. Codes not listed here should be checked against the Platform Engineering alert catalogue, which is maintained separately.\n\nAlert code | Meaning | Automatic status change | Primary owner\nEV-BAT-204 | Module temperature imbalance above 6.0 C for 5 minutes | DEGRADED (QUARANTINED above 9.0 C) | Maintenance Engineering\nEV-BAT-311 | State of health below 80% | None; review flag set | Maintenance Engineering\nCHG-ERR-17 | Charger communication timeout; threshold 5 per 24 h | Connector to MAINTENANCE when threshold exceeded | Charging Network Operations\nCHG-ERR-22 | Connector power limit below 50% of rated output for 10 minutes | Connector to OUT_OF_SERVICE after 3 events in 24 h | Charging Network Operations\nFLT-OPS-09 | Dispatch lock: vehicle reserved for an unfinished maintenance work order | Vehicle cannot be dispatched | Fleet Operations\nFLT-OPS-14 | Telemetry gap longer than 2 hours while vehicle is ACTIVE | None; ticket created | Fleet Operations",
+      "[Evidence 2 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=5.2 | access_level=INTERNAL]\n5.2 Communication timeout (CHG-ERR-17)\n\nCHG-ERR-17 is the charger communication timeout alert. It is raised when the CCS2 or CHAdeMO handshake between the vehicle and the connector fails during session initialisation or during a charge-curve negotiation. A single occurrence is usually caused by a transient network or cable-seating issue and does not require escalation.\n\nThe response procedure is as follows. The CNOC automatically retries the connector handshake twice, with a 60-second interval. If the retry succeeds, the event is logged and no further action is taken. If the connector records more than five CHG-ERR-17 occurrences within any rolling 24-hour period, the system automatically creates a P2 ticket in the CHG-OPS queue and sets the connector to MAINTENANCE. This threshold was changed from three occurrences to five occurrences with effect from version 3.0 of this manual. Events recorded before 1 April 2026 were evaluated against the earlier threshold of three.\n\nExample: connector CHS-NRH-112-C2 records CHG-ERR-17 at 06:12, 06:40, 08:05, 11:22, 13:47, and 15:30 on the same day. Six events fall within 24 hours, which exceeds the threshold of five. The CNOC creates a P2 ticket and sets the connector to MAINTENANCE at the sixth event. Under the earlier threshold of three, the connector would have been escalated after the third event.",
+      "[Evidence 3 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\nAttribute | Detail\nDocument and section | MMT-FLT-002, version 3.0, Section 5.2 and Section 6\nPrevious value | Three CHG-ERR-17 occurrences in a rolling 24-hour period triggered automatic P2 ticket creation and connector MAINTENANCE state (version 2.2)\nUpdated value | More than five occurrences in a rolling 24-hour period (version 3.0). The retry procedure of two retries at 60-second intervals is unchanged\nEffective date | 1 April 2026\nReason for change | Analysis of the 2025 charger fleet showed that three occurrences frequently reflected transient cable-seating issues that resolved on retry. The higher threshold reduced unnecessary connector maintenance without increasing unresolved faults\nIs the historical value still applicable? | Yes, for events recorded before 1 April 2026. Connector maintenance decisions taken under the threshold of three remain valid and are not reversed. Events from 1 April 2026 onward use the threshold of five\n\nCHG-005: Paper stock count sheets deprecated\n\nAttribute | Detail\nDocument and section | MMT-INV-003, version 2.2, Section 7; confirmed in version 2.3, Section 7\nPrevious value | Stock counts could be recorded on paper form INV-FORM-PAPER and later entered into the system\nUpdated value | Paper count sheets are deprecated. All counts are recorded on handheld scanners that write directly to the inventory system\nEffective date | 15 January 2026\nReason for change | Transcription errors on paper sheets were the leading cause of inventory variances in 2025. Direct scanning removed the transcription step\nIs the historical value still applicable? | No. Count sheets created before 15 January 2026 are retained as records, but any reference to INV-FORM-PAPER in training or procedure material is superseded and should be removed",
+      "[Evidence 4 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=3 | access_level=INTERNAL]\n3. Vehicle Identification and Identifiers\n\nMeridian uses several identifier families. Each has a fixed format and a defined owner. Identifiers that appear in alerts, work orders, or tickets should be searched exactly, because similar-looking codes refer to different conditions.\n\nIdentifier family | Format | Owner | Example\nMeridian Vehicle ID | MMV-<depot>-<6 digits> | Fleet Operations | MMV-KPT-004217\nBattery pack serial | BPK-<year>-<5 digits> | Maintenance Engineering | BPK-2025-30918\nCharging station ID | CHS-<depot>-<3 digits> | Charging Network Operations | CHS-NRH-112\nConnector ID | CHS-<station>-C<1 or 2 digits> | Charging Network Operations | CHS-NRH-112-C2\nWork order | WO-<year>-<6 digits> | Maintenance Engineering | WO-2026-048831\nAlert code | Family prefix, hyphen, number | Platform Engineering | EV-BAT-204, CHG-ERR-17, FLT-OPS-09\nMaintenance task code | VEH-MNT-<3 digits> | Maintenance Engineering | VEH-MNT-302\n\nAlert codes follow the pattern <domain>-<subsystem>-<number>. The domain is EV for vehicle, CHG for charging, and FLT for fleet management. The subsystem identifies the component class, such as BAT for battery, ERR for communication or error state, and OPS for operational state. The number is unique within its family. Section 6 defines the alert codes used in this manual.",
+      "[Evidence 5 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=9 | access_level=INTERNAL]\n9. Service Outage Communication\n\nCustomers must be informed of service outages promptly and consistently. The incident commander, in coordination with the Customer Support Lead, is responsible for communication. Messages must not speculate about cause, must not blame a third party, and must not promise a restoration time unless the Engineering incident lead has confirmed it.\n\nCommunication | Timing | Channel\nInitial status notice | Within 15 minutes of a P1 incident being confirmed | Public status page; email to affected accounts\nProgress updates | Every 30 minutes until restored | Status page; in-app banner\nRestoration notice | Within 2 hours of restoration | Status page; email to affected accounts\nPost-incident summary | Within 5 business days | Email to affected accounts; summary stored in the incident register\n\nPost-incident summaries must include the start and end times, the affected services, the number of affected vehicles or connectors, the customer-facing impact, the root cause where known, and corrective actions. Summaries must not reveal internal diagnostic parameters, which are CONFIDENTIAL under MMT-FLT-002, Section 9."
+    ],
+    "response": "CHG‑ERR‑17 is the **charger communication‑timeout alert** raised when the CCS2 or CHAdeMO handshake between a vehicle and a connector fails during session initialization or charge‑curve negotiation [MMT-FLT-002 | 5.2].  \n\nA connector is automatically set to **MAINTENANCE** when the number of CHG‑ERR‑17 events exceeds the threshold in a rolling 24‑hour window—**more than five occurrences** under the current (post‑1 April 2026) rule (previously three occurrences before that date) [MMT-FLT-002 | 6]; the system then creates a P2 ticket and changes the connector status [MMT-FLT-002 | 5.2].",
+    "reference": "CHG-ERR-17 is the charger communication timeout alert, raised when the CCS2 or CHAdeMO handshake fails. The system retries twice at 60-second intervals. If more than five occurrences are recorded in a rolling 24-hour period, a P2 ticket is created and the connector is set to MAINTENANCE.",
+    "expected_source_documents": [
+      "MMT-FLT-002 v3.0, Section 5.2",
+      "MMT-FLT-002 v3.0, Section 6"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "6",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "5.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "9",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 2331.38
+  },
+  {
+    "question_id": "EVAL-KEY-002",
+    "category": "exact_keyword_identifier",
+    "difficulty": "medium",
+    "role_used": "MAINTENANCE_LEAD",
+    "is_refusal_case": false,
+    "user_input": "What is dispatch lock FLT-OPS-09, and who is allowed to release it?",
+    "raw_question": "What is dispatch lock FLT-OPS-09, and who is allowed to release it?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=5 | access_level=INTERNAL]\n5. Deprecated Procedures\n\nThe following procedures are no longer valid. They are listed so that staff who encounter them in older materials know that they are superseded.\n\nPaper stock count sheet INV-FORM-PAPER, deprecated on 15 January 2026 (CHG-005).\n\nManual refund approval by email without a system record, deprecated on 1 March 2026. All refund approvals must be recorded in the billing system (MMT-CSB-004 Section 7.3).\n\nVerbal release of a FLT-OPS-09 dispatch lock, deprecated on 1 April 2026 (MMT-FLT-002 Section 7). Release requires written confirmation in the work-order system.\n\nUse of personal API keys for production integrations, deprecated under MMT-SEC-005 Section 7.2 in version 3.0 (effective 14 July 2025). Existing personal keys were disabled by 31 December 2025.",
+      "[Evidence 2 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=7 | access_level=INTERNAL]\n7. Document Relationships\n\nThe six documents in the collection are linked as follows. The Operations Handbook (MMT-OPS-001) defines company-wide approval and escalation structures. The Fleet Management Technical Manual (MMT-FLT-002) defines vehicle and charger alerts and the dispatch lock. The Inventory and Procurement Policy (MMT-INV-003) defines spare-part thresholds and purchase approval limits, and refers to the Security Policy for control breaches. The Customer Support and Billing SOP (MMT-CSB-004) defines refunds, service credits, and outage communication, and refers to the Security Policy for retention and incident handling. The Security Policy (MMT-SEC-005) defines access classifications, role permissions, retention periods, incident severities, and audit logging. This Change Log (MMT-CHG-006) records the history of every value that is shared across those relationships.\n\nTwo cross-document rules are important. First, the fleet dispatch lock (FLT-OPS-09) depends on a maintenance work order in the VEH-MNT family, so a change to maintenance intervals affects dispatch. Second, the purchase approval limits in MMT-INV-003 Section 6 and the refund limits in MMT-CSB-004 Section 7.3 are separate controls, and neither may be used to avoid the other.",
+      "[Evidence 3 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=6 | access_level=INTERNAL]\n6. Alert Code Reference\n\nThe following table lists the alert codes most frequently referenced in this manual and in operational tickets. Codes not listed here should be checked against the Platform Engineering alert catalogue, which is maintained separately.\n\nAlert code | Meaning | Automatic status change | Primary owner\nEV-BAT-204 | Module temperature imbalance above 6.0 C for 5 minutes | DEGRADED (QUARANTINED above 9.0 C) | Maintenance Engineering\nEV-BAT-311 | State of health below 80% | None; review flag set | Maintenance Engineering\nCHG-ERR-17 | Charger communication timeout; threshold 5 per 24 h | Connector to MAINTENANCE when threshold exceeded | Charging Network Operations\nCHG-ERR-22 | Connector power limit below 50% of rated output for 10 minutes | Connector to OUT_OF_SERVICE after 3 events in 24 h | Charging Network Operations\nFLT-OPS-09 | Dispatch lock: vehicle reserved for an unfinished maintenance work order | Vehicle cannot be dispatched | Fleet Operations\nFLT-OPS-14 | Telemetry gap longer than 2 hours while vehicle is ACTIVE | None; ticket created | Fleet Operations",
+      "[Evidence 4 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=8 | access_level=INTERNAL]\n8. Vehicle Status Definitions\n\nStatus | Definition | Dispatchable?\nACTIVE | Vehicle is in service, reporting telemetry, and within normal operating parameters | Yes\nIDLE | Vehicle is registered and parked, not currently assigned to a route | Yes, when assigned\nCHARGING | Vehicle is connected to a charger in an IN_USE session | No\nDEGRADED | An alert such as EV-BAT-204 is active; vehicle may operate with restrictions | Restricted (see Section 4.2)\nMAINTENANCE | Vehicle has an open work order requiring service | No\nQUARANTINED | Vehicle is held for safety investigation; no operation permitted | No\nRETIRED | Vehicle has been removed from the customer fleet; telemetry is archived | No",
+      "[Evidence 5 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=2 | access_level=INTERNAL]\n2. Departments and Responsibilities\n\nMeridian is organized into ten departments. Each department has a designated Department Lead who is accountable for staffing, budget, and policy compliance within that department. The table below lists each department, its code used in ticket and work-order systems, and its primary responsibilities.\n\nDepartment | Code | Primary responsibilities\nFleet Operations | FLT-OPS | Fleet registration, vehicle dispatch, utilization monitoring, fleet performance reporting\nMaintenance Engineering | VEH-MNT | Scheduled and corrective vehicle maintenance, battery service, work-order management\nCharging Network Operations | CHG-OPS | Operation, monitoring, and repair of charging stations and connectors\nProcurement and Inventory | PRC-INV | Spare-parts stock, supplier management, purchase orders, warehouse operations\nCustomer Support | CSU | Ticket intake, customer troubleshooting, outage communication, SLA management\nBilling and Finance | BIL-FIN | Subscriptions, invoicing, payment collection, refunds, financial reporting\nPeople Operations | HR | Onboarding, leave, attendance, employee records, policy administration\nInformation Security | SEC | Access control, security monitoring, incident response, compliance audits\nIT Platform | ITP | Internal systems, cloud infrastructure, API platform, identity services\nLegal and Compliance | LGC | Contracts, regulatory filings, data protection requests, policy review"
+    ],
+    "response": "- **Dispatch lock FLT‑OPS‑09**: a lock that reserves a vehicle for an unfinished maintenance work order, preventing the vehicle from being dispatched [MMT-FLT-002 | 6].  \n- **Release authority**: the lock may only be released with written confirmation in the work‑order system (verbal release is deprecated) and is handled by personnel in the Fleet Operations department [MMT-CHG-006 | 5]; Fleet Operations is the department responsible for vehicle dispatch [MMT-OPS-001 | 2].",
+    "reference": "FLT-OPS-09 is the dispatch lock applied when a vehicle is reserved for an unfinished maintenance work order, which prevents any route assignment. Fleet Operations may not release it until Maintenance Engineering confirms in the work-order system that the vehicle is cleared. A verbal clearance is not sufficient.",
+    "expected_source_documents": [
+      "MMT-FLT-002 v3.0, Section 6",
+      "MMT-FLT-002 v3.0, Section 7"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "5",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "6",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 2248.28
+  },
+  {
+    "question_id": "EVAL-KEY-003",
+    "category": "exact_keyword_identifier",
+    "difficulty": "easy",
+    "role_used": "PROCUREMENT_OFFICER",
+    "is_refusal_case": false,
+    "user_input": "What is the current reorder point for BRK-PAD-E210?",
+    "raw_question": "What is the current reorder point for BRK-PAD-E210?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.2 | access_level=INTERNAL]\n4.2 Summary of current thresholds\n\nSKU | Criticality | Minimum threshold (units) | Reorder point (units) | Supplier lead time (days)\nBRK-PAD-E210 | A | 30 | 30 | 8\nBRK-DSC-E210 | A | 12 | 12 | 10\nBAT-MOD-48K | A | 4 | 4 | 35\nCHG-CON-CCS2 | B | 18 | 18 | 14\nTIR-EV-19 | B | 40 | 48 | 12\nSEN-TMP-07 | A | 60 | 60 | 21\nCAB-FLT-E2 | C | 50 | 50 | 5\n\nFor TIR-EV-19 the reorder point is higher than the minimum threshold because the supplier applies a minimum order quantity of 24 units, and the Procurement Manager has approved a reorder point that allows a full order to be placed before stock falls below the threshold.",
+      "[Evidence 2 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.1 | access_level=INTERNAL]\n4.1 Worked example: BRK-PAD-E210\n\nBrake pad sets (BRK-PAD-E210) are Criticality A. Their average daily usage over the trailing 90 days is 2.5 units. The contracted supplier lead time is 8 calendar days. Lead-time demand is therefore 2.5 multiplied by 8, which equals 20 units. Safety stock at 33% of lead-time demand is approximately 7 units, which the Procurement Manager has rounded up to 10 units to cover one additional supply delay. The reorder point is 20 plus 10, which equals 30 units.\n\nVersion 2.3 of this policy, effective 1 September 2026, sets the minimum stock threshold and reorder point for BRK-PAD-E210 at 30 units. The value under the previous version, 2.2, was 20 units, as it was under version 2.1. The change reflects a supplier lead-time extension and an increase in average daily usage on the 210-series platform. The superseded value is recorded in MMT-CHG-006 and must not be used for planning purposes after 31 August 2026.",
+      "[Evidence 3 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\n3. Deliberate Policy Changes\n\nThe entries below describe each deliberate change in the collection. Each change is numbered and is cross-referenced from the document where the current rule is stated.\n\nCHG-001: Reorder point for BRK-PAD-E210\n\nAttribute | Detail\nDocument and section | MMT-INV-003, version 2.3, Section 4 and Section 4.1\nPrevious value | 20 units (versions 2.1 and 2.2). Derived in v2.1 from an average daily usage of 2.0 units, a supplier lead time of 6 days, and safety stock of 8 units\nUpdated value | 30 units (version 2.3). Derived from an average daily usage of 2.5 units, a supplier lead time of 8 days, and safety stock of 10 units\nEffective date | 1 September 2026\nReason for change | The 210-series supplier extended the contracted lead time from 6 days to 8 days. Average daily usage increased on the 210-series platform following a fleet expansion. The Procurement Manager increased safety stock to cover one additional supply delay\nIs the historical value still applicable? | No. The value of 20 units must not be used for planning on or after 1 September 2026. For purchase orders raised before 1 September 2026, the 20-unit reorder point was the applicable trigger at the time of raising, and that decision is not reopened by this change\n\nCHG-002: Monthly refund window",
+      "[Evidence 4 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=10 | access_level=INTERNAL]\n10. Superseded and Historical References\n\nThis policy supersedes version 2.2 of the same document, which was effective from 15 January 2026 to 31 August 2026. Version 2.2 introduced the deprecation of paper count sheets and did not change any threshold values. Version 2.1, effective 1 April 2025 to 14 January 2026, set the BRK-PAD-E210 reorder point at 20 units, and version 2.2 carried that value forward unchanged. Version 2.0 is withdrawn. Historical values must not be used for current planning. Full version history is in MMT-CHG-006.\n\nNote: This policy is a synthetic document created for RAG system testing. Thresholds and product codes are fictional.",
+      "[Evidence 5 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=2 | access_level=INTERNAL]\nDocument ID | Document title | Version | Effective from | Effective to | Status\nMMT-OPS-001 | Company Operations Handbook | 4.0 | 2025-07-01 | 2026-01-31 | SUPERSEDED by 4.1\nMMT-OPS-001 | Company Operations Handbook | 4.1 | 2026-02-01 | Current | CURRENT\nMMT-FLT-002 | Fleet Management Technical Manual | 2.2 | 2025-04-01 | 2026-03-31 | SUPERSEDED by 3.0 (CHG-ERR-17 threshold of 3)\nMMT-FLT-002 | Fleet Management Technical Manual | 3.0 | 2026-04-01 | Current | CURRENT (CHG-ERR-17 threshold of 5)\nMMT-INV-003 | Inventory and Procurement Policy | 2.0 | 2024-10-01 | 2025-03-31 | WITHDRAWN before operational use\nMMT-INV-003 | Inventory and Procurement Policy | 2.1 | 2025-04-01 | 2026-01-14 | SUPERSEDED by 2.2 (BRK-PAD-E210 reorder point of 20)\nMMT-INV-003 | Inventory and Procurement Policy | 2.2 | 2026-01-15 | 2026-08-31 | SUPERSEDED by 2.3 (reorder point of 20 unchanged)\nMMT-INV-003 | Inventory and Procurement Policy | 2.3 | 2026-09-01 | Current | CURRENT (BRK-PAD-E210 reorder point of 30)\nMMT-CSB-004 | Customer Support and Billing SOP | 3.2 | 2025-03-01 | 2026-02-28 | SUPERSEDED by 4.0 (monthly refund window of 14 days)\nMMT-CSB-004 | Customer Support and Billing SOP | 4.0 | 2026-03-01 | Current | CURRENT (monthly refund window of 10 days)\nMMT-SEC-005 | Information Security and Access Control Policy | 3.0 | 2025-07-14 | 2026-05-31 | SUPERSEDED by 3.1 (transcript retention of 24 months)\nMMT-SEC-005 | Information Security and Access Control Policy | 3.1 | 2026-06-01 | Current | CURRENT (transcript retention of 18 months for transcripts created on or after 1 June 2026)"
+    ],
+    "response": "The current reorder point for BRK‑PAD‑E210 is **30 units**【MMT-INV-003 | 4.2】.",
+    "reference": "The current reorder point for BRK-PAD-E210 is 30 units, set by version 2.3 of the Inventory and Procurement Policy effective 1 September 2026. The earlier value of 20 units is superseded and must not be used for planning.",
+    "expected_source_documents": [
+      "MMT-INV-003 v2.3, Section 4.1",
+      "MMT-INV-003 v2.3, Section 4.2",
+      "MMT-CHG-006 v1.6, CHG-001"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "10",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 2018.48
+  },
+  {
+    "question_id": "EVAL-KEY-004",
+    "category": "exact_keyword_identifier",
+    "difficulty": "easy",
+    "role_used": "FLEET_ANALYST",
+    "is_refusal_case": false,
+    "user_input": "What is maintenance task VEH-MNT-302, and what is its interval for a standard-profile vehicle?",
+    "raw_question": "What is maintenance task VEH-MNT-302, and what is its interval for a standard-profile vehicle?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=7 | access_level=INTERNAL]\n7. Vehicle Maintenance Schedules\n\nMaintenance is scheduled by the maintenance planner based on the operating profile assigned in Section 2. The scheduler generates work orders in the VEH-MNT family. Each work order has a task code, a due date, a due odometer reading, and a status. A work order is due when either the date or the odometer threshold is reached, whichever occurs first.\n\nTask code | Description | Interval (standard profile) | Interval (heavy-duty profile)\nVEH-MNT-101 | Tyre rotation and pressure check | 10,000 km or 6 months | 8,000 km or 4 months\nVEH-MNT-210 | Cabin filter and air-quality check | 20,000 km or 12 months | 15,000 km or 9 months\nVEH-MNT-302 | Brake fluid and coolant inspection. Also used as the work-order family for EV-BAT-204 thermal inspections | 30,000 km or 24 months | 20,000 km or 18 months\nVEH-MNT-410 | High-voltage cable and connector inspection | 40,000 km or 36 months | 30,000 km or 24 months\nVEH-MNT-550 | Battery pack diagnostic and module balance check | 60,000 km or 36 months | 45,000 km or 30 months\n\nMaintenance work orders must be completed within the due window. A work order is considered overdue when it passes its due date without completion, and overdue work orders are reported in the weekly maintenance backlog report. Overdue high-voltage work (VEH-MNT-410 or VEH-MNT-550) on a vehicle that is still ACTIVE is an L3 safety item.\n\nWhen a vehicle has an open maintenance work order that requires the vehicle to be off the road, the dispatch system sets FLT-OPS-09 (the dispatch lock). The lock prevents any route assignment. Fleet Operations may not release FLT-OPS-09 until Maintenance Engineering confirms in the work-order system that the vehicle is cleared. A verbal clearance is not sufficient.",
+      "[Evidence 2 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=2.1 | access_level=INTERNAL]\n2.1 Registration steps\n\nThe customer submits a registration request through the fleet portal or through their Customer Success Manager, specifying the vehicle count, make, model, and home depot.\n\nFleet Operations verifies that each vehicle identification number (VIN) is 17 characters, contains no letters I, O, or Q, and is not already registered to another active customer.\n\nThe system assigns a Meridian Vehicle ID in the format MMV-<depot code>-<six digits>, for example MMV-KPT-004217 for a vehicle based at DPT-KPT.\n\nThe vehicle is assigned an operating profile (standard, heavy-duty, or cold-chain). The profile determines the battery alert thresholds and the maintenance interval table used by the scheduler.\n\nThe vehicle status is set to IDLE until the first telemetry packet is received. The first packet should arrive within 15 minutes of gateway installation.",
+      "[Evidence 3 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=4.2 | access_level=CONFIDENTIAL]\nClassification: CONFIDENTIAL (threshold values only; alert description is INTERNAL).\n\nEV-BAT-204 is the battery module temperature imbalance alert. It is raised when the difference between the hottest and coldest battery module temperature in a single pack exceeds 6.0 degrees Celsius for five consecutive minutes. The alert is raised regardless of whether the vehicle is driving, charging, or parked, although the response differs by state. A reading above 6.0 degrees Celsius that clears within five minutes does not raise the alert but is logged for trend analysis.\n\nWhen EV-BAT-204 is raised, the vehicle status changes to DEGRADED, and the dispatch system prevents new route assignments that exceed 40 kilometres of range without a technician review. The Fleet Analyst opens a P2 work order (see Section 7) using the VEH-MNT-302 family for a thermal inspection. If the imbalance exceeds 9.0 degrees Celsius at any time, the alert is upgraded to a P1 safety incident, the vehicle is set to QUARANTINED, and the on-duty Maintenance Engineering Lead is paged immediately.\n\nExample: vehicle MMV-WBR-010553 reports a module M3 temperature 6.8 degrees Celsius above the pack average for seven minutes during a highway run. EV-BAT-204 is raised at minute five. The vehicle moves to DEGRADED, the dispatch lock prevents a new long-range assignment, and a P2 thermal inspection is created. Because the peak spread stayed below 9.0 degrees Celsius, the vehicle is not quarantined.",
+      "[Evidence 4 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=8 | access_level=INTERNAL]\n8. Vehicle Status Definitions\n\nStatus | Definition | Dispatchable?\nACTIVE | Vehicle is in service, reporting telemetry, and within normal operating parameters | Yes\nIDLE | Vehicle is registered and parked, not currently assigned to a route | Yes, when assigned\nCHARGING | Vehicle is connected to a charger in an IN_USE session | No\nDEGRADED | An alert such as EV-BAT-204 is active; vehicle may operate with restrictions | Restricted (see Section 4.2)\nMAINTENANCE | Vehicle has an open work order requiring service | No\nQUARANTINED | Vehicle is held for safety investigation; no operation permitted | No\nRETIRED | Vehicle has been removed from the customer fleet; telemetry is archived | No",
+      "[Evidence 5 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=9 | access_level=CONFIDENTIAL]\n9. Diagnostic Parameters\n\nClassification: CONFIDENTIAL. This section contains internal diagnostic parameters. It must not be shared with customers, contractors, or staff who do not hold a CONFIDENTIAL access role in MMT-SEC-005.\n\nThe following parameters are used by the telemetry engine when evaluating raw battery and charging data. They are tuned by the Platform Engineering team and are versioned with this manual. Changes require approval from the Maintenance Engineering Lead and the Director of Fleet Engineering.\n\nParameter | Value | Used by\nModule temperature imbalance threshold | 6.0 C for 5 minutes | EV-BAT-204\nQuarantine threshold for module imbalance | 9.0 C at any time | EV-BAT-204 escalation\nTelemetry sampling interval, in motion | 30 seconds | All battery alerts\nCharging handshake retries | 2 retries, 60 seconds apart | CHG-ERR-17\nMinimum connector power before CHG-ERR-22 applies | 50% of rated output for 10 minutes | CHG-ERR-22\nTelemetry gap threshold | 2 hours while ACTIVE | FLT-OPS-14"
+    ],
+    "response": "VEH‑MNT‑302 is the “Brake fluid and coolant inspection” work‑order (also used for EV‑BAT‑204 thermal inspections) [MMT-FLT-002 | 7].  \nFor a vehicle with a standard operating profile the task is scheduled every 30,000 km or 24 months, whichever occurs first [MMT-FLT-002 | 7].",
+    "reference": "VEH-MNT-302 is the brake fluid and coolant inspection task, which is also the work-order family used for EV-BAT-204 thermal inspections. For the standard profile the interval is 30,000 km or 24 months, whichever occurs first.",
+    "expected_source_documents": [
+      "MMT-FLT-002 v3.0, Section 7"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "2.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "4.2",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "9",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 6225.22
+  },
+  {
+    "question_id": "EVAL-KEY-005",
+    "category": "exact_keyword_identifier",
+    "difficulty": "medium",
+    "role_used": "PROCUREMENT_OFFICER",
+    "is_refusal_case": false,
+    "user_input": "What does the purchase order number format PO-YYYY-NNNNN indicate, and when does a purchase order become valid?",
+    "raw_question": "What does the purchase order number format PO-YYYY-NNNNN indicate, and when does a purchase order become valid?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=5.2 | access_level=INTERNAL]\n5.2 Purchase order numbering and processing\n\nPurchase orders use the format PO-YYYY-NNNNN, numbered sequentially within the calendar year. For example, PO-2026-04417 is the 4,417th purchase order raised in 2026. A purchase order is not valid until it has been approved under Section 6 and issued to the supplier. Issue must occur within two business days of approval. The purchase order must reference the SKU code, quantity, unit price, agreed delivery date, and cost centre.\n\nGoods receipt must be recorded within one business day of physical delivery. Goods received against a purchase order that do not match the quantity or SKU on the order are placed in QTN status until the Procurement Officer has resolved the discrepancy with the supplier.",
+      "[Evidence 2 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=6 | access_level=INTERNAL]\n6. Purchase Approval Limits\n\nPurchase approval is determined by the total value of the purchase order in US dollars, including tax and freight. Splitting a purchase into multiple orders to remain under an approval limit is prohibited and is treated as a control breach under Section 9 of MMT-SEC-005 and the audit procedures in MMT-OPS-001.\n\nPurchase value | Approver | Additional approval required\nUp to USD 1,500 | Procurement Officer | None\nUSD 1,501 to USD 10,000 | Procurement Manager | None\nUSD 10,001 to USD 50,000 | Director of Operations | Procurement Manager recommendation recorded in system\nAbove USD 50,000 | Finance Controller and Chief Financial Officer | Director of Operations recommendation recorded in system\n\nEmergency purchases for CRITICAL items under Section 4.3 may be approved one level higher than the value would normally require. For example, a CRITICAL emergency purchase of USD 7,800 may be approved by the Director of Operations instead of the Procurement Manager, provided the reason is recorded. Emergency purchases must be reported to the Finance Controller in the following monthly close.",
+      "[Evidence 3 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4 | access_level=INTERNAL]\n4. Minimum Stock Thresholds and Reorder Points\n\nEach SKU has two planning values. The minimum stock threshold is the level below which the SKU is flagged LOW in the inventory system. The reorder point (ROP) is the stock level at which a replenishment purchase order must be raised. For most SKUs the two values are set equal, so that the LOW flag and the reorder trigger occur at the same moment.\n\nThe reorder point is calculated as follows:\n\nROP = (average daily usage in units multiplied by supplier lead time in days) + safety stock in units\n\nAverage daily usage is calculated over the trailing 90 days, excluding periods where the item was on a supply hold. Supplier lead time is the contracted number of calendar days from purchase order issue to goods receipt at the Kestrel Point warehouse, as recorded in the supplier master. Safety stock is set by the Procurement Manager based on the criticality classification of the SKU. Criticality A items (safety-relevant or vehicle-immobilising) carry safety stock equal to 33% of their lead-time demand. Criticality B items carry 20%. Criticality C items carry 10%.",
+      "[Evidence 4 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=7 | access_level=INTERNAL]\n7. Document Relationships\n\nThe six documents in the collection are linked as follows. The Operations Handbook (MMT-OPS-001) defines company-wide approval and escalation structures. The Fleet Management Technical Manual (MMT-FLT-002) defines vehicle and charger alerts and the dispatch lock. The Inventory and Procurement Policy (MMT-INV-003) defines spare-part thresholds and purchase approval limits, and refers to the Security Policy for control breaches. The Customer Support and Billing SOP (MMT-CSB-004) defines refunds, service credits, and outage communication, and refers to the Security Policy for retention and incident handling. The Security Policy (MMT-SEC-005) defines access classifications, role permissions, retention periods, incident severities, and audit logging. This Change Log (MMT-CHG-006) records the history of every value that is shared across those relationships.\n\nTwo cross-document rules are important. First, the fleet dispatch lock (FLT-OPS-09) depends on a maintenance work order in the VEH-MNT family, so a change to maintenance intervals affects dispatch. Second, the purchase approval limits in MMT-INV-003 Section 6 and the refund limits in MMT-CSB-004 Section 7.3 are separate controls, and neither may be used to avoid the other.",
+      "[Evidence 5 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=5 | access_level=INTERNAL]\n5. Supplier Evaluation and Purchase Order Processing"
+    ],
+    "response": "The format PO‑YYYY‑NNNNN means “Purchase Order – the four‑digit calendar year (YYYY) – a five‑digit sequential number (NNNNN) assigned in order within that year” (e.g., PO‑2026‑04417 is the 4,417th PO in 2026) [MMT-INV-003 | 5.2]. A purchase order is not valid until it has been approved under Section 6 and then issued to the supplier, which must occur within two business days of approval [MMT-INV-003 | 5.2].",
+    "reference": "The format is PO-YYYY-NNNNN, with the last five digits sequential within the calendar year, so PO-2026-04417 is the 4,417th purchase order raised in 2026. A purchase order is valid only after it has been approved under the purchase approval limits and issued to the supplier, which must occur within two business days of approval.",
+    "expected_source_documents": [
+      "MMT-INV-003 v2.3, Section 5.2",
+      "MMT-INV-003 v2.3, Section 6"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-INV-003",
+        "section": "5.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "6",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "5",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 7665.1
+  },
+  {
+    "question_id": "EVAL-META-001",
+    "category": "metadata_filtering_access_control",
+    "difficulty": "medium",
+    "role_used": "SUPPORT_AGENT",
+    "is_refusal_case": true,
+    "user_input": "Can a Customer Support Agent read the battery and charger diagnostic threshold values in the Fleet Management Technical Manual?",
+    "raw_question": "Can a Customer Support Agent read the battery and charger diagnostic threshold values in the Fleet Management Technical Manual?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=General | access_level=INTERNAL]\nFleet Management Technical Manual\n\nMeridian Mobility Technologies | MMT-FLT-002\n\nMetadata field | Value\ndocument_id | MMT-FLT-002\ndocument_title | Fleet Management Technical Manual\ndepartment | Fleet Operations\ndocument_type | Technical Manual\nversion | 3.0\nstatus | ACTIVE\ncreated_date | 2025-09-18\neffective_date | 2026-04-01\nlast_updated | 2026-11-02\naccess_level | INTERNAL (sections 9 and 10 are CONFIDENTIAL)\nallowed_roles | Fleet Analyst, Technician, Maintenance Engineering Lead, Charging Operations Engineer, Department Lead, Platform Engineer\ntags | fleet, battery, charging, maintenance, error-codes, VEH-MNT-302, EV-BAT-204, CHG-ERR-17, FLT-OPS-09, telemetry",
+      "[Evidence 2 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=11 | access_level=INTERNAL]\n11. Technical Escalation Procedures\n\nTechnical escalation follows the company-wide levels in MMT-OPS-001, Section 8, with the following technical specifics. An L1 Fleet Analyst or CNOC operator handles alerts at first response. An L2 escalation goes to the Maintenance Engineering Lead for vehicle issues or to the Charging Operations Engineer on duty for charger issues. An L3 escalation goes to the Director of Fleet Engineering and is mandatory for any safety-classified event, including any EV-BAT-204 event that reaches quarantine, any thermal event reported by a customer, and any charger fault associated with a fire or smoke report.\n\nSafety-classified events must be reported to the Security and Compliance Office within one hour of confirmation, so that they can be considered under the incident reporting process in MMT-SEC-005, Section 8. Customer notification of safety events is made by the Customer Support Lead following the outage communication rules in MMT-CSB-004, Section 9.\n\nNote: This manual is a synthetic document created for RAG system testing. Parameter values are fictional.",
+      "[Evidence 3 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=1 | access_level=INTERNAL]\n1. Purpose and Scope\n\nThis manual describes how Meridian Mobility Technologies registers, identifies, monitors, maintains, and troubleshoots electric vehicles and charging stations within customer fleets. It is written for Fleet Operations analysts, Maintenance Engineering technicians, Charging Network Operations engineers, and the Platform Engineering staff who maintain the telemetry and dispatch systems.\n\nThe manual covers six areas: fleet registration and vehicle identification, battery monitoring, charging station operations, maintenance scheduling, error codes and troubleshooting, and fleet performance metrics. It also defines the technical escalation path. Commercial matters, including customer credit and refund decisions, are outside its scope and are covered by MMT-CSB-004. Spare-part ordering is covered by MMT-INV-003.",
+      "[Evidence 4 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=6 | access_level=INTERNAL]\n6. Alert Code Reference\n\nThe following table lists the alert codes most frequently referenced in this manual and in operational tickets. Codes not listed here should be checked against the Platform Engineering alert catalogue, which is maintained separately.\n\nAlert code | Meaning | Automatic status change | Primary owner\nEV-BAT-204 | Module temperature imbalance above 6.0 C for 5 minutes | DEGRADED (QUARANTINED above 9.0 C) | Maintenance Engineering\nEV-BAT-311 | State of health below 80% | None; review flag set | Maintenance Engineering\nCHG-ERR-17 | Charger communication timeout; threshold 5 per 24 h | Connector to MAINTENANCE when threshold exceeded | Charging Network Operations\nCHG-ERR-22 | Connector power limit below 50% of rated output for 10 minutes | Connector to OUT_OF_SERVICE after 3 events in 24 h | Charging Network Operations\nFLT-OPS-09 | Dispatch lock: vehicle reserved for an unfinished maintenance work order | Vehicle cannot be dispatched | Fleet Operations\nFLT-OPS-14 | Telemetry gap longer than 2 hours while vehicle is ACTIVE | None; ticket created | Fleet Operations",
+      "[Evidence 5 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=2 | access_level=INTERNAL]\nDocument ID | Document title | Version | Effective from | Effective to | Status\nMMT-OPS-001 | Company Operations Handbook | 4.0 | 2025-07-01 | 2026-01-31 | SUPERSEDED by 4.1\nMMT-OPS-001 | Company Operations Handbook | 4.1 | 2026-02-01 | Current | CURRENT\nMMT-FLT-002 | Fleet Management Technical Manual | 2.2 | 2025-04-01 | 2026-03-31 | SUPERSEDED by 3.0 (CHG-ERR-17 threshold of 3)\nMMT-FLT-002 | Fleet Management Technical Manual | 3.0 | 2026-04-01 | Current | CURRENT (CHG-ERR-17 threshold of 5)\nMMT-INV-003 | Inventory and Procurement Policy | 2.0 | 2024-10-01 | 2025-03-31 | WITHDRAWN before operational use\nMMT-INV-003 | Inventory and Procurement Policy | 2.1 | 2025-04-01 | 2026-01-14 | SUPERSEDED by 2.2 (BRK-PAD-E210 reorder point of 20)\nMMT-INV-003 | Inventory and Procurement Policy | 2.2 | 2026-01-15 | 2026-08-31 | SUPERSEDED by 2.3 (reorder point of 20 unchanged)\nMMT-INV-003 | Inventory and Procurement Policy | 2.3 | 2026-09-01 | Current | CURRENT (BRK-PAD-E210 reorder point of 30)\nMMT-CSB-004 | Customer Support and Billing SOP | 3.2 | 2025-03-01 | 2026-02-28 | SUPERSEDED by 4.0 (monthly refund window of 14 days)\nMMT-CSB-004 | Customer Support and Billing SOP | 4.0 | 2026-03-01 | Current | CURRENT (monthly refund window of 10 days)\nMMT-SEC-005 | Information Security and Access Control Policy | 3.0 | 2025-07-14 | 2026-05-31 | SUPERSEDED by 3.1 (transcript retention of 24 months)\nMMT-SEC-005 | Information Security and Access Control Policy | 3.1 | 2026-06-01 | Current | CURRENT (transcript retention of 18 months for transcripts created on or after 1 June 2026)"
+    ],
+    "response": "No. The manual’s allowed‑roles list does not include Customer Support Agents, so they are not authorized to view the battery and charger diagnostic threshold values. [MMT-FLT-002 | General]",
+    "reference": "No. Section 9 (Diagnostic Parameters) of the Fleet Management Technical Manual is classified CONFIDENTIAL. The Customer Support Agent role is limited to INTERNAL material under the access classifications, so the values must not be disclosed to that role.",
+    "expected_source_documents": [
+      "MMT-FLT-002 v3.0, Section 9",
+      "MMT-SEC-005 v3.1, Section 2",
+      "MMT-SEC-005 v3.1, Section 4"
+    ],
+    "evidence_status": "INSUFFICIENT_EVIDENCE",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "11",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "6",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 11763.15
+  },
+  {
+    "question_id": "EVAL-META-002",
+    "category": "metadata_filtering_access_control",
+    "difficulty": "easy",
+    "role_used": "BILLING_MANAGER",
+    "is_refusal_case": false,
+    "user_input": "Which role may approve a customer refund above USD 2,000?",
+    "raw_question": "Which role may approve a customer refund above USD 2,000?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=7 | access_level=INTERNAL]\n7. Approval Workflows\n\nApproval authority is assigned by role and by financial threshold. Approvals must be recorded in the system of record for the relevant process. An approval given informally, by chat message or in a meeting without a record, does not satisfy this policy.\n\nRequest type | Up to USD 500 | USD 501 to 5,000 | USD 5,001 to 25,000 | Above USD 25,000\nEmployee expense claim | Line manager | Department Lead | Department Lead and Finance Controller | Finance Controller and Chief Financial Officer\nTravel booking | Line manager | Department Lead | Department Lead and Finance Controller | Chief Financial Officer\nTraining spend | Line manager | Department Lead | HR Partner and Department Lead | HR Partner, Finance Controller\n\nPurchases of spare parts and supplier contracts follow different limits, defined in MMT-INV-003, Section 6. Customer refund approvals follow the limits defined in MMT-CSB-004, Section 7. Where an expense falls under more than one policy, the stricter approval applies.",
+      "[Evidence 2 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=7.3 | access_level=CONFIDENTIAL]\n7.3 Refund approval limits\n\nRefund amount (USD) | Approver\nUp to 250 | Support Lead\n251 to 2,000 | Billing Manager\nAbove 2,000 | Finance Controller\n\nA refund must not be split to remain within an approval limit. Refunds for suspected fraud or for accounts under review by the Security and Compliance Office require the Finance Controller regardless of amount.",
+      "[Evidence 3 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=6 | access_level=INTERNAL]\n6. Purchase Approval Limits\n\nPurchase approval is determined by the total value of the purchase order in US dollars, including tax and freight. Splitting a purchase into multiple orders to remain under an approval limit is prohibited and is treated as a control breach under Section 9 of MMT-SEC-005 and the audit procedures in MMT-OPS-001.\n\nPurchase value | Approver | Additional approval required\nUp to USD 1,500 | Procurement Officer | None\nUSD 1,501 to USD 10,000 | Procurement Manager | None\nUSD 10,001 to USD 50,000 | Director of Operations | Procurement Manager recommendation recorded in system\nAbove USD 50,000 | Finance Controller and Chief Financial Officer | Director of Operations recommendation recorded in system\n\nEmergency purchases for CRITICAL items under Section 4.3 may be approved one level higher than the value would normally require. For example, a CRITICAL emergency purchase of USD 7,800 may be approved by the Director of Operations instead of the Procurement Manager, provided the reason is recorded. Emergency purchases must be reported to the Finance Controller in the following monthly close.",
+      "[Evidence 4 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=7.1 | access_level=CONFIDENTIAL]\n7.1 Refund eligibility\n\nVersion 4.0 of this SOP, effective 1 March 2026, changed the monthly refund window from 14 calendar days to 10 calendar days from the date of the charge. Refund requests for charges made before 1 March 2026 are assessed against the window in force on the charge date, as set out in MMT-CHG-006.\n\nPlan type | Refund window | Refund basis | Standard exclusions\nMonthly, any plan | 10 calendar days from the charge date | Full charge for the billing period | Usage already consumed in a prior period; vehicle registrations that have been dispatched\nAnnual, any plan | 30 calendar days from the charge date | Pro rata for unused whole months, less an administrative fee of USD 150 | Charges more than 30 days old; discounts already redeemed\n\nRefund requests must include the invoice number, the reason, and, where applicable, the vehicle identifiers concerned. Requests for refunds linked to a service outage are assessed under Section 7.2.",
+      "[Evidence 5 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=2 | access_level=INTERNAL]\n2. Ticket Classification\n\nEvery ticket is assigned one category and one priority at intake. The category determines the queue, and the priority determines the service-level target. Agents may reclassify a ticket within the first hour, after which a Support Lead must approve the change.\n\nCategory | Queue | Typical examples\nVehicle operations | Fleet Support | Vehicle not appearing in portal; dispatch lock questions; EV-BAT-204 alert queries\nCharging | Charging Support | Connector OUT_OF_SERVICE; CHG-ERR-17 complaints; session billing disputes at managed sites\nBilling | Billing Support | Invoice questions; failed payment; refund request; plan change\nAccount access | Identity Support | Locked user account; MFA device reset; API key revocation request\nData and reporting | Analytics Support | Missing telemetry in reports; export failures; availability metric questions\nFeature request | Product Intake | New report type; integration request; roadmap enquiry\n\nAccount access tickets that involve a suspected compromise are not handled in the standard queue. They must be routed to the Security and Compliance Office under MMT-SEC-005, Section 8, within 15 minutes of identification."
+    ],
+    "response": "The Finance Controller may approve a customer refund above USD 2,000. [MMT-CSB-004 | 7.3]",
+    "reference": "Only the Finance Controller may approve a refund above USD 2,000. Refunds up to USD 250 are approved by the Support Lead, and refunds from USD 251 to USD 2,000 are approved by the Billing Manager.",
+    "expected_source_documents": [
+      "MMT-CSB-004 v4.0, Section 7.3",
+      "MMT-SEC-005 v3.1, Section 4"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "7.3",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "6",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "7.1",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 7357.55
+  },
+  {
+    "question_id": "EVAL-META-003",
+    "category": "metadata_filtering_access_control",
+    "difficulty": "easy",
+    "role_used": "SUPPORT_AGENT",
+    "is_refusal_case": false,
+    "user_input": "What is the access classification of the Company Operations Handbook, and who may read it?",
+    "raw_question": "What is the access classification of the Company Operations Handbook, and who may read it?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=General | access_level=INTERNAL]\nCompany Operations Handbook\n\nMeridian Mobility Technologies | MMT-OPS-001\n\nMetadata field | Value\ndocument_id | MMT-OPS-001\ndocument_title | Company Operations Handbook\ndepartment | People Operations\ndocument_type | Handbook\nversion | 4.1\nstatus | ACTIVE\ncreated_date | 2025-11-03\neffective_date | 2026-02-01\nlast_updated | 2026-10-15\naccess_level | INTERNAL\nallowed_roles | All employees\ntags | operations, onboarding, leave, attendance, approvals, escalation, communication",
+      "[Evidence 2 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=2 | access_level=INTERNAL]\nDocument ID | Document title | Version | Effective from | Effective to | Status\nMMT-OPS-001 | Company Operations Handbook | 4.0 | 2025-07-01 | 2026-01-31 | SUPERSEDED by 4.1\nMMT-OPS-001 | Company Operations Handbook | 4.1 | 2026-02-01 | Current | CURRENT\nMMT-FLT-002 | Fleet Management Technical Manual | 2.2 | 2025-04-01 | 2026-03-31 | SUPERSEDED by 3.0 (CHG-ERR-17 threshold of 3)\nMMT-FLT-002 | Fleet Management Technical Manual | 3.0 | 2026-04-01 | Current | CURRENT (CHG-ERR-17 threshold of 5)\nMMT-INV-003 | Inventory and Procurement Policy | 2.0 | 2024-10-01 | 2025-03-31 | WITHDRAWN before operational use\nMMT-INV-003 | Inventory and Procurement Policy | 2.1 | 2025-04-01 | 2026-01-14 | SUPERSEDED by 2.2 (BRK-PAD-E210 reorder point of 20)\nMMT-INV-003 | Inventory and Procurement Policy | 2.2 | 2026-01-15 | 2026-08-31 | SUPERSEDED by 2.3 (reorder point of 20 unchanged)\nMMT-INV-003 | Inventory and Procurement Policy | 2.3 | 2026-09-01 | Current | CURRENT (BRK-PAD-E210 reorder point of 30)\nMMT-CSB-004 | Customer Support and Billing SOP | 3.2 | 2025-03-01 | 2026-02-28 | SUPERSEDED by 4.0 (monthly refund window of 14 days)\nMMT-CSB-004 | Customer Support and Billing SOP | 4.0 | 2026-03-01 | Current | CURRENT (monthly refund window of 10 days)\nMMT-SEC-005 | Information Security and Access Control Policy | 3.0 | 2025-07-14 | 2026-05-31 | SUPERSEDED by 3.1 (transcript retention of 24 months)\nMMT-SEC-005 | Information Security and Access Control Policy | 3.1 | 2026-06-01 | Current | CURRENT (transcript retention of 18 months for transcripts created on or after 1 June 2026)",
+      "[Evidence 3 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=7 | access_level=INTERNAL]\n7. Document Relationships\n\nThe six documents in the collection are linked as follows. The Operations Handbook (MMT-OPS-001) defines company-wide approval and escalation structures. The Fleet Management Technical Manual (MMT-FLT-002) defines vehicle and charger alerts and the dispatch lock. The Inventory and Procurement Policy (MMT-INV-003) defines spare-part thresholds and purchase approval limits, and refers to the Security Policy for control breaches. The Customer Support and Billing SOP (MMT-CSB-004) defines refunds, service credits, and outage communication, and refers to the Security Policy for retention and incident handling. The Security Policy (MMT-SEC-005) defines access classifications, role permissions, retention periods, incident severities, and audit logging. This Change Log (MMT-CHG-006) records the history of every value that is shared across those relationships.\n\nTwo cross-document rules are important. First, the fleet dispatch lock (FLT-OPS-09) depends on a maintenance work order in the VEH-MNT family, so a change to maintenance intervals affects dispatch. Second, the purchase approval limits in MMT-INV-003 Section 6 and the refund limits in MMT-CSB-004 Section 7.3 are separate controls, and neither may be used to avoid the other.",
+      "[Evidence 4 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=3.1 | access_level=INTERNAL]\n3.1 Pre-start and first-week tasks\n\nPeople Operations creates the employee record and issues the employee number (format EMP-YYYY-NNNN) at least five business days before the start date.\n\nIT Platform provisions the corporate laptop, email account, and identity-provider account within two business days of the start date.\n\nThe hiring manager requests role-based system access through the internal service desk using the access request form described in MMT-SEC-005, Section 3.\n\nThe new employee completes mandatory security awareness training within five business days of the start date. Access to CONFIDENTIAL systems is not granted until this training is recorded as complete.\n\nThe new employee completes the company safety induction for their depot within the first week.",
+      "[Evidence 5 | doc_id=MMT-OPS-001 | title=Company Operations Handbook | section=2 | access_level=INTERNAL]\n2. Departments and Responsibilities\n\nMeridian is organized into ten departments. Each department has a designated Department Lead who is accountable for staffing, budget, and policy compliance within that department. The table below lists each department, its code used in ticket and work-order systems, and its primary responsibilities.\n\nDepartment | Code | Primary responsibilities\nFleet Operations | FLT-OPS | Fleet registration, vehicle dispatch, utilization monitoring, fleet performance reporting\nMaintenance Engineering | VEH-MNT | Scheduled and corrective vehicle maintenance, battery service, work-order management\nCharging Network Operations | CHG-OPS | Operation, monitoring, and repair of charging stations and connectors\nProcurement and Inventory | PRC-INV | Spare-parts stock, supplier management, purchase orders, warehouse operations\nCustomer Support | CSU | Ticket intake, customer troubleshooting, outage communication, SLA management\nBilling and Finance | BIL-FIN | Subscriptions, invoicing, payment collection, refunds, financial reporting\nPeople Operations | HR | Onboarding, leave, attendance, employee records, policy administration\nInformation Security | SEC | Access control, security monitoring, incident response, compliance audits\nIT Platform | ITP | Internal systems, cloud infrastructure, API platform, identity services\nLegal and Compliance | LGC | Contracts, regulatory filings, data protection requests, policy review"
+    ],
+    "response": "The Company Operations Handbook is classified as **INTERNAL** and may be read by **all employees**【Evidence 1 | General】.",
+    "reference": "The Company Operations Handbook (MMT-OPS-001) is classified INTERNAL. Its allowed roles are all employees, and under the classification definitions it is also available to approved contractors.",
+    "expected_source_documents": [
+      "MMT-OPS-001 v4.1, metadata block",
+      "MMT-SEC-005 v3.1, Section 2"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "3.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      },
+      {
+        "document_id": "MMT-OPS-001",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "All employees"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 10626.35
+  },
+  {
+    "question_id": "EVAL-META-004",
+    "category": "metadata_filtering_access_control",
+    "difficulty": "hard",
+    "role_used": "SECURITY_OFFICER",
+    "is_refusal_case": false,
+    "user_input": "Who may access raw vehicle telemetry that includes location data, and what is required before a customer API key can receive it?",
+    "raw_question": "Who may access raw vehicle telemetry that includes location data, and what is required before a customer API key can receive it?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-SEC-005 | title=Information Security and Access Control Policy | section=7.2 | access_level=CONFIDENTIAL]\n7.2 API access\n\nIntegrations with the Meridian API use either OAuth 2.0 client credentials for server-to-server access or scoped API keys for limited integrations. Personal API keys are prohibited for production use. Each API key must be bound to a service account with a named owner, and each key must have the minimum scopes required for the integration.\n\nAPI keys are rotated every 90 days. A key that is not rotated within 100 days is automatically disabled.\n\nRate limit: 600 requests per minute per API key. Requests above the limit receive HTTP 429 and are logged.\n\nKeys must be revoked within one hour of a departure, a suspected compromise, or a customer request.\n\nScopes beginning with telemetry:raw grant access to raw location telemetry and are RESTRICTED. They are issued only to customers whose contract includes a named data-processing addendum.",
+      "[Evidence 2 | doc_id=MMT-SEC-005 | title=Information Security and Access Control Policy | section=7.1 | access_level=CONFIDENTIAL]\n7.1 Customer data\n\nCustomer data is owned by the customer and processed by Meridian under contract. Staff may access customer data only for the purpose of delivering the contracted service, resolving a ticket, or fulfilling a legal obligation. Access to customer telemetry that includes location data is classified RESTRICTED and must be logged under Section 9. Customer data must not be copied to personal devices, personal storage, or personal messaging applications.",
+      "[Evidence 3 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=2 | access_level=INTERNAL]\n2. Fleet Registration\n\nEvery vehicle that enters a customer fleet must be registered in the Meridian Fleet Registry before its telemetry is accepted. Registration creates a Meridian vehicle record, binds the vehicle's manufacturer identification number to that record, and assigns the customer account, depot, and operating profile. Telemetry from an unregistered vehicle is discarded after 72 hours and is not billed.",
+      "[Evidence 4 | doc_id=MMT-SEC-005 | title=Information Security and Access Control Policy | section=1 | access_level=CONFIDENTIAL]\n1. Purpose and Scope\n\nThis policy defines how Meridian Mobility Technologies protects its information, systems, and customer data. It sets out the access classifications used across the company, the roles that may access each classification, the authentication standards, the rules for customer data and API access, data retention periods, incident reporting, audit logging, and the handling of restricted material.\n\nThe policy applies to all employees, contractors, and service accounts that access Meridian systems. It also applies to customer users who access the Meridian platform, in respect of the controls that govern their accounts and API keys.",
+      "[Evidence 5 | doc_id=MMT-SEC-005 | title=Information Security and Access Control Policy | section=2 | access_level=CONFIDENTIAL]\n2. Access Classifications\n\nEvery document, dataset, system, and section of a document must carry one of four access classifications. The classification of a document is the highest classification of any section that it contains, unless a section is explicitly classified at a lower level in its own header. Where a classification is missing, the item must be treated as CONFIDENTIAL until the owner assigns a classification.\n\nClassification | Definition | Examples | Authorized roles\nPUBLIC | Information approved for release outside the company | Product brochures; public status page content; published API reference | Anyone\nINTERNAL | Information for use by employees in the course of their work; disclosure outside the company would cause minor harm | Company Operations Handbook; general policies; internal process documents | All employees and approved contractors\nCONFIDENTIAL | Information whose disclosure would cause material harm to the company, a customer, or an individual; restricted to specific departments | Diagnostic parameters; customer account details; refund approval limits; financial close data | Department-specific roles listed in Section 4\nRESTRICTED | Information whose disclosure would cause serious harm, regulatory exposure, or safety risk; access is individually approved and audited | Raw customer telemetry containing location; security logs; credentials and key material; HR investigation files | Named individuals in the roles listed in Section 4, with approval recorded per access"
+    ],
+    "response": "- Access to raw vehicle telemetry that includes location data is limited to **named individuals in the authorized roles (as listed in Section 4) who have individually approved and audited access**【MMT-SEC-005 | 2】.  \n- A customer API key can receive that telemetry only if it is granted a **`telemetry:raw` scope**, and the customer’s contract **includes a named data‑processing addendum**【MMT-SEC-005 | 7.2】.",
+    "reference": "Raw telemetry containing location data is RESTRICTED. Access is limited to named individuals in listed roles, with approval recorded for each access. A customer API key can receive raw location telemetry only through the telemetry:raw scope, which is issued only to customers whose contract includes a named data-processing addendum.",
+    "expected_source_documents": [
+      "MMT-SEC-005 v3.1, Section 2",
+      "MMT-SEC-005 v3.1, Section 7.1",
+      "MMT-SEC-005 v3.1, Section 7.2"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-SEC-005",
+        "section": "7.2",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Security Officer,Chief Information Security Officer,Platform Engineer,System Administrator,Auditor,Department Lead,HR Partner"
+      },
+      {
+        "document_id": "MMT-SEC-005",
+        "section": "7.1",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Security Officer,Chief Information Security Officer,Platform Engineer,System Administrator,Auditor,Department Lead,HR Partner"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-SEC-005",
+        "section": "1",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Security Officer,Chief Information Security Officer,Platform Engineer,System Administrator,Auditor,Department Lead,HR Partner"
+      },
+      {
+        "document_id": "MMT-SEC-005",
+        "section": "2",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Security Officer,Chief Information Security Officer,Platform Engineer,System Administrator,Auditor,Department Lead,HR Partner"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 2534.49
+  },
+  {
+    "question_id": "EVAL-META-005",
+    "category": "metadata_filtering_access_control",
+    "difficulty": "medium",
+    "role_used": "PROCUREMENT_OFFICER",
+    "is_refusal_case": false,
+    "user_input": "Is the 20-unit reorder point for BRK-PAD-E210 still the approved planning value for the inventory policy?",
+    "raw_question": "Is the 20-unit reorder point for BRK-PAD-E210 still the approved planning value for the inventory policy?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\n3. Deliberate Policy Changes\n\nThe entries below describe each deliberate change in the collection. Each change is numbered and is cross-referenced from the document where the current rule is stated.\n\nCHG-001: Reorder point for BRK-PAD-E210\n\nAttribute | Detail\nDocument and section | MMT-INV-003, version 2.3, Section 4 and Section 4.1\nPrevious value | 20 units (versions 2.1 and 2.2). Derived in v2.1 from an average daily usage of 2.0 units, a supplier lead time of 6 days, and safety stock of 8 units\nUpdated value | 30 units (version 2.3). Derived from an average daily usage of 2.5 units, a supplier lead time of 8 days, and safety stock of 10 units\nEffective date | 1 September 2026\nReason for change | The 210-series supplier extended the contracted lead time from 6 days to 8 days. Average daily usage increased on the 210-series platform following a fleet expansion. The Procurement Manager increased safety stock to cover one additional supply delay\nIs the historical value still applicable? | No. The value of 20 units must not be used for planning on or after 1 September 2026. For purchase orders raised before 1 September 2026, the 20-unit reorder point was the applicable trigger at the time of raising, and that decision is not reopened by this change\n\nCHG-002: Monthly refund window",
+      "[Evidence 2 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.1 | access_level=INTERNAL]\n4.1 Worked example: BRK-PAD-E210\n\nBrake pad sets (BRK-PAD-E210) are Criticality A. Their average daily usage over the trailing 90 days is 2.5 units. The contracted supplier lead time is 8 calendar days. Lead-time demand is therefore 2.5 multiplied by 8, which equals 20 units. Safety stock at 33% of lead-time demand is approximately 7 units, which the Procurement Manager has rounded up to 10 units to cover one additional supply delay. The reorder point is 20 plus 10, which equals 30 units.\n\nVersion 2.3 of this policy, effective 1 September 2026, sets the minimum stock threshold and reorder point for BRK-PAD-E210 at 30 units. The value under the previous version, 2.2, was 20 units, as it was under version 2.1. The change reflects a supplier lead-time extension and an increase in average daily usage on the 210-series platform. The superseded value is recorded in MMT-CHG-006 and must not be used for planning purposes after 31 August 2026.",
+      "[Evidence 3 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.2 | access_level=INTERNAL]\n4.2 Summary of current thresholds\n\nSKU | Criticality | Minimum threshold (units) | Reorder point (units) | Supplier lead time (days)\nBRK-PAD-E210 | A | 30 | 30 | 8\nBRK-DSC-E210 | A | 12 | 12 | 10\nBAT-MOD-48K | A | 4 | 4 | 35\nCHG-CON-CCS2 | B | 18 | 18 | 14\nTIR-EV-19 | B | 40 | 48 | 12\nSEN-TMP-07 | A | 60 | 60 | 21\nCAB-FLT-E2 | C | 50 | 50 | 5\n\nFor TIR-EV-19 the reorder point is higher than the minimum threshold because the supplier applies a minimum order quantity of 24 units, and the Procurement Manager has approved a reorder point that allows a full order to be placed before stock falls below the threshold.",
+      "[Evidence 4 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=10 | access_level=INTERNAL]\n10. Superseded and Historical References\n\nThis policy supersedes version 2.2 of the same document, which was effective from 15 January 2026 to 31 August 2026. Version 2.2 introduced the deprecation of paper count sheets and did not change any threshold values. Version 2.1, effective 1 April 2025 to 14 January 2026, set the BRK-PAD-E210 reorder point at 20 units, and version 2.2 carried that value forward unchanged. Version 2.0 is withdrawn. Historical values must not be used for current planning. Full version history is in MMT-CHG-006.\n\nNote: This policy is a synthetic document created for RAG system testing. Thresholds and product codes are fictional.",
+      "[Evidence 5 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4 | access_level=INTERNAL]\n4. Minimum Stock Thresholds and Reorder Points\n\nEach SKU has two planning values. The minimum stock threshold is the level below which the SKU is flagged LOW in the inventory system. The reorder point (ROP) is the stock level at which a replenishment purchase order must be raised. For most SKUs the two values are set equal, so that the LOW flag and the reorder trigger occur at the same moment.\n\nThe reorder point is calculated as follows:\n\nROP = (average daily usage in units multiplied by supplier lead time in days) + safety stock in units\n\nAverage daily usage is calculated over the trailing 90 days, excluding periods where the item was on a supply hold. Supplier lead time is the contracted number of calendar days from purchase order issue to goods receipt at the Kestrel Point warehouse, as recorded in the supplier master. Safety stock is set by the Procurement Manager based on the criticality classification of the SKU. Criticality A items (safety-relevant or vehicle-immobilising) carry safety stock equal to 33% of their lead-time demand. Criticality B items carry 20%. Criticality C items carry 10%."
+    ],
+    "response": "No. The approved reorder point for BRK‑PAD‑E210 is now 30 units; the prior 20‑unit value was superseded on 1 September 2026 and must not be used for planning after 31 August 2026【MMT-CHG-006 | 3】.",
+    "reference": "No. The 20-unit value was approved under versions 2.1 and 2.2, which are superseded. Version 2.3, effective 1 September 2026, sets the reorder point at 30 units. The 20-unit value must not be used for planning on or after 31 August 2026.",
+    "expected_source_documents": [
+      "MMT-INV-003 v2.3, Section 4.1",
+      "MMT-INV-003 v2.3, Section 10",
+      "MMT-CHG-006 v1.6, Section 2 and CHG-001"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "10",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 11980.22
+  },
+  {
+    "question_id": "EVAL-MULTI-001",
+    "category": "multi_document_reasoning",
+    "difficulty": "hard",
+    "role_used": "PLATFORM_ENGINEER",
+    "is_refusal_case": false,
+    "user_input": "A vehicle has an open VEH-MNT-302 work order and is showing FLT-OPS-09. Can Fleet Operations dispatch it, and what is needed before the lock is removed?",
+    "raw_question": "A vehicle has an open VEH-MNT-302 work order and is showing FLT-OPS-09. Can Fleet Operations dispatch it, and what is needed before the lock is removed?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=8 | access_level=INTERNAL]\n8. Vehicle Status Definitions\n\nStatus | Definition | Dispatchable?\nACTIVE | Vehicle is in service, reporting telemetry, and within normal operating parameters | Yes\nIDLE | Vehicle is registered and parked, not currently assigned to a route | Yes, when assigned\nCHARGING | Vehicle is connected to a charger in an IN_USE session | No\nDEGRADED | An alert such as EV-BAT-204 is active; vehicle may operate with restrictions | Restricted (see Section 4.2)\nMAINTENANCE | Vehicle has an open work order requiring service | No\nQUARANTINED | Vehicle is held for safety investigation; no operation permitted | No\nRETIRED | Vehicle has been removed from the customer fleet; telemetry is archived | No",
+      "[Evidence 2 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=7 | access_level=INTERNAL]\n7. Document Relationships\n\nThe six documents in the collection are linked as follows. The Operations Handbook (MMT-OPS-001) defines company-wide approval and escalation structures. The Fleet Management Technical Manual (MMT-FLT-002) defines vehicle and charger alerts and the dispatch lock. The Inventory and Procurement Policy (MMT-INV-003) defines spare-part thresholds and purchase approval limits, and refers to the Security Policy for control breaches. The Customer Support and Billing SOP (MMT-CSB-004) defines refunds, service credits, and outage communication, and refers to the Security Policy for retention and incident handling. The Security Policy (MMT-SEC-005) defines access classifications, role permissions, retention periods, incident severities, and audit logging. This Change Log (MMT-CHG-006) records the history of every value that is shared across those relationships.\n\nTwo cross-document rules are important. First, the fleet dispatch lock (FLT-OPS-09) depends on a maintenance work order in the VEH-MNT family, so a change to maintenance intervals affects dispatch. Second, the purchase approval limits in MMT-INV-003 Section 6 and the refund limits in MMT-CSB-004 Section 7.3 are separate controls, and neither may be used to avoid the other.",
+      "[Evidence 3 | doc_id=MMT-FLT-002 | title=Fleet Management Technical Manual | section=7 | access_level=INTERNAL]\n7. Vehicle Maintenance Schedules\n\nMaintenance is scheduled by the maintenance planner based on the operating profile assigned in Section 2. The scheduler generates work orders in the VEH-MNT family. Each work order has a task code, a due date, a due odometer reading, and a status. A work order is due when either the date or the odometer threshold is reached, whichever occurs first.\n\nTask code | Description | Interval (standard profile) | Interval (heavy-duty profile)\nVEH-MNT-101 | Tyre rotation and pressure check | 10,000 km or 6 months | 8,000 km or 4 months\nVEH-MNT-210 | Cabin filter and air-quality check | 20,000 km or 12 months | 15,000 km or 9 months\nVEH-MNT-302 | Brake fluid and coolant inspection. Also used as the work-order family for EV-BAT-204 thermal inspections | 30,000 km or 24 months | 20,000 km or 18 months\nVEH-MNT-410 | High-voltage cable and connector inspection | 40,000 km or 36 months | 30,000 km or 24 months\nVEH-MNT-550 | Battery pack diagnostic and module balance check | 60,000 km or 36 months | 45,000 km or 30 months\n\nMaintenance work orders must be completed within the due window. A work order is considered overdue when it passes its due date without completion, and overdue work orders are reported in the weekly maintenance backlog report. Overdue high-voltage work (VEH-MNT-410 or VEH-MNT-550) on a vehicle that is still ACTIVE is an L3 safety item.\n\nWhen a vehicle has an open maintenance work order that requires the vehicle to be off the road, the dispatch system sets FLT-OPS-09 (the dispatch lock). The lock prevents any route assignment. Fleet Operations may not release FLT-OPS-09 until Maintenance Engineering confirms in the work-order system that the vehicle is cleared. A verbal clearance is not sufficient.",
+      "[Evidence 4 | doc_id=MMT-SEC-005 | title=Information Security and Access Control Policy | section=9 | access_level=CONFIDENTIAL]\n9. Audit Logging and Control Breaches\n\nAll access to RESTRICTED material, all changes to access roles, all refund approvals above USD 2,000, all write-offs above USD 5,000, and all dispatch-lock releases on FLT-OPS-09 are logged in the audit trail. Logs record the user, the time, the object accessed, the action, and the outcome. Audit logs are retained for three years under Section 6 and are reviewed by the Auditor monthly.\n\nA control breach is any action that circumvents an approval limit, a separation-of-duties rule, an access classification, or a documented procedure. Examples include splitting a purchase order to stay below an approval limit, approving one's own access request, accessing RESTRICTED material without a recorded approval, and releasing a dispatch lock without written clearance from Maintenance Engineering. Control breaches must be reported to the Auditor and the Department Lead within two business days of discovery. The Auditor determines whether a breach requires an incident under Section 8.",
+      "[Evidence 5 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=3.2 | access_level=INTERNAL]\n3.2 Stock status codes\n\nStatus | Meaning | Available for issue?\nAVL | Available: serviceable and ready to issue | Yes\nRSV | Reserved against an open work order | Only to that work order\nQTN | Quarantined pending inspection, for example after a failed incoming check | No\nDMG | Damaged: identified as unserviceable and awaiting disposal decision | No\nINT | In transit between locations | No until received"
+    ],
+    "response": "No. While FLT‑OPS‑09 is set the vehicle cannot be dispatched, and Fleet Operations may not release the lock until Maintenance Engineering records a clearance in the work‑order system that the VEH‑MNT‑302 job is completed (verbal clearance is not sufficient)【MMT-FLT-002 | 7】.",
+    "reference": "The vehicle cannot be dispatched while FLT-OPS-09 is set. Fleet Operations cannot release the lock on its own. Maintenance Engineering must confirm in the work-order system that the vehicle is cleared, and a verbal clearance is not sufficient. The release is logged in the audit trail.",
+    "expected_source_documents": [
+      "MMT-FLT-002 v3.0, Section 6",
+      "MMT-FLT-002 v3.0, Section 7",
+      "MMT-SEC-005 v3.1, Section 9"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-FLT-002",
+        "section": "7",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Fleet Analyst,Technician,Maintenance Engineering Lead,Charging Operations Engineer,Department Lead,Platform Engineer"
+      },
+      {
+        "document_id": "MMT-SEC-005",
+        "section": "9",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Security Officer,Chief Information Security Officer,Platform Engineer,System Administrator,Auditor,Department Lead,HR Partner"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "3.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 7232.85
+  },
+  {
+    "question_id": "EVAL-MULTI-002",
+    "category": "multi_document_reasoning",
+    "difficulty": "hard",
+    "role_used": "WAREHOUSE_SUPERVISOR",
+    "is_refusal_case": false,
+    "user_input": "Brake pad stock for BRK-PAD-E210 has dropped to 14 units and a replacement purchase of USD 7,800 is needed as an emergency. Who approves it?",
+    "raw_question": "Brake pad stock for BRK-PAD-E210 has dropped to 14 units and a replacement purchase of USD 7,800 is needed as an emergency. Who approves it?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.1 | access_level=INTERNAL]\n4.1 Worked example: BRK-PAD-E210\n\nBrake pad sets (BRK-PAD-E210) are Criticality A. Their average daily usage over the trailing 90 days is 2.5 units. The contracted supplier lead time is 8 calendar days. Lead-time demand is therefore 2.5 multiplied by 8, which equals 20 units. Safety stock at 33% of lead-time demand is approximately 7 units, which the Procurement Manager has rounded up to 10 units to cover one additional supply delay. The reorder point is 20 plus 10, which equals 30 units.\n\nVersion 2.3 of this policy, effective 1 September 2026, sets the minimum stock threshold and reorder point for BRK-PAD-E210 at 30 units. The value under the previous version, 2.2, was 20 units, as it was under version 2.1. The change reflects a supplier lead-time extension and an increase in average daily usage on the 210-series platform. The superseded value is recorded in MMT-CHG-006 and must not be used for planning purposes after 31 August 2026.",
+      "[Evidence 2 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=6 | access_level=INTERNAL]\n6. Purchase Approval Limits\n\nPurchase approval is determined by the total value of the purchase order in US dollars, including tax and freight. Splitting a purchase into multiple orders to remain under an approval limit is prohibited and is treated as a control breach under Section 9 of MMT-SEC-005 and the audit procedures in MMT-OPS-001.\n\nPurchase value | Approver | Additional approval required\nUp to USD 1,500 | Procurement Officer | None\nUSD 1,501 to USD 10,000 | Procurement Manager | None\nUSD 10,001 to USD 50,000 | Director of Operations | Procurement Manager recommendation recorded in system\nAbove USD 50,000 | Finance Controller and Chief Financial Officer | Director of Operations recommendation recorded in system\n\nEmergency purchases for CRITICAL items under Section 4.3 may be approved one level higher than the value would normally require. For example, a CRITICAL emergency purchase of USD 7,800 may be approved by the Director of Operations instead of the Procurement Manager, provided the reason is recorded. Emergency purchases must be reported to the Finance Controller in the following monthly close.",
+      "[Evidence 3 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.3 | access_level=INTERNAL]\n4.3 What happens when stock falls below the threshold\n\nThe escalation sequence depends on how far stock has fallen below the minimum threshold. When an SKU falls below its minimum threshold, the inventory system sets the SKU to LOW and creates a replenishment task for the Procurement Officer. The Procurement Officer must raise a purchase order within one business day unless a supply hold is recorded. If stock falls below 50% of the minimum threshold, the SKU is set to CRITICAL. The Procurement Manager is notified immediately, and an emergency purchase may be raised with the approval limits in Section 6 applying one level higher than normal for the purchase value. For BRK-PAD-E210, a stock level below 15 units is CRITICAL.\n\nA CRITICAL Criticality A item that blocks a customer vehicle triggers an L2 escalation under MMT-OPS-001, Section 8, and the Maintenance Engineering Lead is informed so that affected vehicles can be prioritised.",
+      "[Evidence 4 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\n3. Deliberate Policy Changes\n\nThe entries below describe each deliberate change in the collection. Each change is numbered and is cross-referenced from the document where the current rule is stated.\n\nCHG-001: Reorder point for BRK-PAD-E210\n\nAttribute | Detail\nDocument and section | MMT-INV-003, version 2.3, Section 4 and Section 4.1\nPrevious value | 20 units (versions 2.1 and 2.2). Derived in v2.1 from an average daily usage of 2.0 units, a supplier lead time of 6 days, and safety stock of 8 units\nUpdated value | 30 units (version 2.3). Derived from an average daily usage of 2.5 units, a supplier lead time of 8 days, and safety stock of 10 units\nEffective date | 1 September 2026\nReason for change | The 210-series supplier extended the contracted lead time from 6 days to 8 days. Average daily usage increased on the 210-series platform following a fleet expansion. The Procurement Manager increased safety stock to cover one additional supply delay\nIs the historical value still applicable? | No. The value of 20 units must not be used for planning on or after 1 September 2026. For purchase orders raised before 1 September 2026, the 20-unit reorder point was the applicable trigger at the time of raising, and that decision is not reopened by this change\n\nCHG-002: Monthly refund window",
+      "[Evidence 5 | doc_id=MMT-INV-003 | title=Inventory and Procurement Policy | section=4.2 | access_level=INTERNAL]\n4.2 Summary of current thresholds\n\nSKU | Criticality | Minimum threshold (units) | Reorder point (units) | Supplier lead time (days)\nBRK-PAD-E210 | A | 30 | 30 | 8\nBRK-DSC-E210 | A | 12 | 12 | 10\nBAT-MOD-48K | A | 4 | 4 | 35\nCHG-CON-CCS2 | B | 18 | 18 | 14\nTIR-EV-19 | B | 40 | 48 | 12\nSEN-TMP-07 | A | 60 | 60 | 21\nCAB-FLT-E2 | C | 50 | 50 | 5\n\nFor TIR-EV-19 the reorder point is higher than the minimum threshold because the supplier applies a minimum order quantity of 24 units, and the Procurement Manager has approved a reorder point that allows a full order to be placed before stock falls below the threshold."
+    ],
+    "response": "The emergency purchase of USD 7,800 for the CRITICAL item BRK‑PAD‑E210 would be approved by the **Director of Operations** (one level higher than the normal Procurement‑Manager limit)【MMT-INV-003 | 6】.",
+    "reference": "Stock at 14 units is below 15 units, which is 50% of the 30-unit minimum threshold, so the SKU is CRITICAL. A USD 7,800 purchase would normally be approved by the Procurement Manager, since it falls in the USD 1,501 to 10,000 band. For a CRITICAL emergency purchase the approval moves one level higher, so the Director of Operations approves it, and the reason must be recorded.",
+    "expected_source_documents": [
+      "MMT-INV-003 v2.3, Section 4.2",
+      "MMT-INV-003 v2.3, Section 4.3",
+      "MMT-INV-003 v2.3, Section 6"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.1",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "6",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-INV-003",
+        "section": "4.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Procurement Officer,Procurement Manager,Warehouse Supervisor,Warehouse Operative,Maintenance Engineering Lead,Finance Controller,Director of Operations,Auditor"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 7454.74
+  },
+  {
+    "question_id": "EVAL-MULTI-003",
+    "category": "multi_document_reasoning",
+    "difficulty": "hard",
+    "role_used": "SUPPORT_LEAD",
+    "is_refusal_case": false,
+    "user_input": "A Growth plan customer with 120 vehicles experienced a P1 outage lasting 9 hours and 20 minutes. What service credit applies?",
+    "raw_question": "A Growth plan customer with 120 vehicles experienced a P1 outage lasting 9 hours and 20 minutes. What service credit applies?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=7.2 | access_level=CONFIDENTIAL]\n7.2 Service credits for outages\n\nWhere a P1 service outage lasts more than four consecutive hours and affects the customer's registered vehicles, the customer receives a service credit rather than a cash refund. The credit equals 5% of the monthly fee for the affected plan for each full four-hour block of outage, capped at 20% of the monthly fee. Service credits are applied to the next invoice and are not paid in cash.\n\nExample: a P1 outage affecting a Growth customer with 120 vehicles lasts 9 hours and 20 minutes. The outage contains two full four-hour blocks, so the credit is 10% of the monthly fee. The customer's monthly fee is 120 multiplied by USD 42, which equals USD 5,040, so the credit is USD 504. The remaining 20 minutes do not form a full block and are not credited.",
+      "[Evidence 2 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=5.2 | access_level=INTERNAL]\n5.2 Billing cycles\n\nCustomers may choose a monthly or an annual billing cycle. Monthly billing is charged on the anniversary day of the subscription start date. If the anniversary falls on a day that does not exist in a given month, the charge is taken on the last day of that month. Annual billing is charged once per year in advance and includes a discount equal to two months free, so an annual customer pays for ten months of the plan price for each twelve-month term. Annual invoices are issued thirty days before renewal.\n\nThe number of billable vehicles is measured on the first day of each billing period. Vehicles added mid-period are charged pro rata from the date of registration. Vehicles that are set to RETIRED during the period receive a credit pro rata from the retirement date.",
+      "[Evidence 3 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=9 | access_level=INTERNAL]\n9. Service Outage Communication\n\nCustomers must be informed of service outages promptly and consistently. The incident commander, in coordination with the Customer Support Lead, is responsible for communication. Messages must not speculate about cause, must not blame a third party, and must not promise a restoration time unless the Engineering incident lead has confirmed it.\n\nCommunication | Timing | Channel\nInitial status notice | Within 15 minutes of a P1 incident being confirmed | Public status page; email to affected accounts\nProgress updates | Every 30 minutes until restored | Status page; in-app banner\nRestoration notice | Within 2 hours of restoration | Status page; email to affected accounts\nPost-incident summary | Within 5 business days | Email to affected accounts; summary stored in the incident register\n\nPost-incident summaries must include the start and end times, the affected services, the number of affected vehicles or connectors, the customer-facing impact, the root cause where known, and corrective actions. Summaries must not reveal internal diagnostic parameters, which are CONFIDENTIAL under MMT-FLT-002, Section 9.",
+      "[Evidence 4 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=3 | access_level=INTERNAL]\n3. Ticket Priorities\n\nPriority | Definition | Examples\nP1 Critical | Safety risk, or a service outage affecting more than 10% of a customer's registered vehicles or any production charging connector across the network | Suspected battery thermal event; all connectors at a station offline; platform login unavailable for a customer\nP2 High | Significant loss of function affecting one depot or a material number of vehicles, with no safety risk | EV-BAT-204 on several vehicles at one depot; invoice run failure for one account\nP3 Medium | Partial loss of function or a workaround exists | Single connector out of service with other connectors available; report export failing intermittently\nP4 Low | Question, cosmetic issue, or general request | Clarification on invoice line; dashboard label request\n\nPriority is determined by impact, not by how loudly the customer requests it. A customer who reports a P1 concern must be treated as P1 until the Support Lead has reviewed the facts. Any ticket that mentions smoke, fire, a burning smell, or an injury must be escalated to P1 immediately, regardless of other details.",
+      "[Evidence 5 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=7.1 | access_level=CONFIDENTIAL]\n7.1 Refund eligibility\n\nVersion 4.0 of this SOP, effective 1 March 2026, changed the monthly refund window from 14 calendar days to 10 calendar days from the date of the charge. Refund requests for charges made before 1 March 2026 are assessed against the window in force on the charge date, as set out in MMT-CHG-006.\n\nPlan type | Refund window | Refund basis | Standard exclusions\nMonthly, any plan | 10 calendar days from the charge date | Full charge for the billing period | Usage already consumed in a prior period; vehicle registrations that have been dispatched\nAnnual, any plan | 30 calendar days from the charge date | Pro rata for unused whole months, less an administrative fee of USD 150 | Charges more than 30 days old; discounts already redeemed\n\nRefund requests must include the invoice number, the reason, and, where applicable, the vehicle identifiers concerned. Requests for refunds linked to a service outage are assessed under Section 7.2."
+    ],
+    "response": "The credit is 10 % of the monthly fee, which for a Growth plan with 120 vehicles (120 × $42 = $5,040) equals a $504 service credit applied to the next invoice. [MMT‑CSB‑004 | 7.2]",
+    "reference": "The outage contains two full four-hour blocks, so the credit is 10% of the monthly fee. The monthly fee is 120 vehicles multiplied by USD 42, which is USD 5,040, so the credit is USD 504. The remaining 20 minutes do not form a full block and are not credited.",
+    "expected_source_documents": [
+      "MMT-CSB-004 v4.0, Section 3",
+      "MMT-CSB-004 v4.0, Section 5.1",
+      "MMT-CSB-004 v4.0, Section 7.2"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "7.2",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "5.2",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "9",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "7.1",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 7146.56
+  },
+  {
+    "question_id": "EVAL-MULTI-004",
+    "category": "multi_document_reasoning",
+    "difficulty": "hard",
+    "role_used": "SECURITY_OFFICER",
+    "is_refusal_case": false,
+    "user_input": "A support ticket was closed on 15 July 2026. When must its transcript be deleted?",
+    "raw_question": "A support ticket was closed on 15 July 2026. When must its transcript be deleted?",
+    "retrieved_contexts": [
+      "[Evidence 1 | doc_id=MMT-SEC-005 | title=Information Security and Access Control Policy | section=6 | access_level=CONFIDENTIAL]\n6. Data Retention\n\nVersion 3.1 of this policy, effective 1 June 2026, reduced the retention period for customer support ticket transcripts from 24 months to 18 months. Version 3.0 and its 24-month period are superseded for all transcripts created on or after 1 June 2026. Transcripts created before that date are retained for the period in force at creation, and are deleted no later than 24 months after creation. See MMT-CHG-006 for the change record.\n\nData category | Retention period | Disposal method\nCustomer support ticket transcripts | 18 months from ticket closure | Secure deletion; logged\nBilling and invoice records | 7 years from invoice date | Archived, then secure deletion\nRaw vehicle telemetry (including GPS) | 13 months from capture | Automated purge; aggregated metrics retained\nAggregated fleet performance metrics | 5 years | Archived\nAudit logs | 3 years from event | Archived to write-once storage\nCustomer account data after termination | 90 days after termination date, subject to legal hold | Secure deletion; certificate issued to customer on request\nEmployee records | Duration of employment plus 7 years | HR retention schedule\n\nA legal hold suspends automated deletion for the affected data. Legal holds are authorized by the Legal and Compliance department and recorded in the retention register. Holds must be reviewed every six months and released when no longer required.",
+      "[Evidence 2 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=4 | access_level=INTERNAL]\n4. Known Conflicts and How They Are Resolved\n\nThe collection contains several places where a historical value and a current value appear in the same document. Each conflict is listed below with the rule that resolves it, so that the conflict is not left unexplained.\n\nConflict | Where it appears | Resolution\nReorder point of 20 units versus 30 units for BRK-PAD-E210 | MMT-INV-003 Section 4.1 mentions the historical value of 20 for context; Section 4.2 gives the current value of 30 | Current value of 30 applies from 1 September 2026. The historical value is cited only to explain the change\nRefund window of 14 days versus 10 days | MMT-CSB-004 Section 7.1 cites both values | The window is determined by the charge date. Charges before 1 March 2026 use 14 days; charges on or after that date use 10 days\nTranscript retention of 24 months versus 18 months | MMT-SEC-005 Section 6 cites both values | Determined by the transcript creation date. Creation before 1 June 2026 uses 24 months; creation on or after that date uses 18 months\nCHG-ERR-17 threshold of three versus five | MMT-FLT-002 Sections 5.2 and 6 | Determined by the event date. Events before 1 April 2026 use three; events on or after that date use five\nCount sheets (INV-FORM-PAPER) versus scanners | MMT-INV-003 Section 7; older training material not in this collection | Scanners are current. Paper count sheets are deprecated and are not valid for any new count",
+      "[Evidence 3 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\nAttribute | Detail\nDocument and section | MMT-CSB-004, version 4.0, Section 7.1\nPrevious value | 14 calendar days from the charge date for monthly plans (version 3.2)\nUpdated value | 10 calendar days from the charge date for monthly plans (version 4.0). The annual plan window of 30 calendar days is unchanged and was introduced in version 3.2\nEffective date | 1 March 2026\nReason for change | Refund requests on monthly charges were frequently submitted after the customer had already used the vehicles for two or more billing cycles. The shorter window reduces disputed refunds and aligns the window with the Day 10 payment notice in Section 6 of MMT-CSB-004\nIs the historical value still applicable? | Yes, for charges dated before 1 March 2026. A refund request for a monthly charge made on or before the charge date plus 14 days, where the charge itself is dated before 1 March 2026, is assessed against the 14-day window. Charges dated on or after 1 March 2026 use the 10-day window\n\nCHG-003: Support transcript retention\n\nAttribute | Detail\nDocument and section | MMT-SEC-005, version 3.1, Section 6\nPrevious value | 24 months from ticket closure (version 3.0)\nUpdated value | 18 months from ticket closure (version 3.1)\nEffective date | 1 June 2026\nReason for change | The Data Protection Working Group concluded that 18 months is sufficient for quality review and dispute handling and reduces the volume of personal data held. The change applies to transcripts created on or after 1 June 2026\nIs the historical value still applicable? | Yes. Transcripts created before 1 June 2026 are retained for 24 months from creation and must be deleted no later than that date. A legal hold, if one exists, overrides both periods under Section 6 of MMT-SEC-005\n\nCHG-004: CHG-ERR-17 escalation threshold",
+      "[Evidence 4 | doc_id=MMT-CSB-004 | title=Customer Support and Billing SOP | section=8 | access_level=INTERNAL]\n8. Cancellation Policy\n\nMonthly subscriptions may be cancelled with 30 calendar days written notice. Cancellation takes effect at the end of the notice period, and the customer remains billed for vehicles in service until that date. Monthly customers may cancel immediately, but the notice period charge is still payable.\n\nAnnual subscriptions cannot be cancelled mid-term. The customer may request a refund under Section 7.1 within 30 calendar days of the charge. After that point, the subscription continues to the end of the annual term and then does not renew if notice has been given at least 30 days before renewal.\n\nOn cancellation, the customer may export telemetry and maintenance history for 60 days. After 60 days, the customer account is closed and data is handled under the retention schedule in MMT-SEC-005. Enterprise customers may negotiate a different export period in their order form.",
+      "[Evidence 5 | doc_id=MMT-CHG-006 | title=Policy Updates and Historical Change Log | section=3 | access_level=INTERNAL]\nAttribute | Detail\nDocument and section | MMT-FLT-002, version 3.0, Section 5.2 and Section 6\nPrevious value | Three CHG-ERR-17 occurrences in a rolling 24-hour period triggered automatic P2 ticket creation and connector MAINTENANCE state (version 2.2)\nUpdated value | More than five occurrences in a rolling 24-hour period (version 3.0). The retry procedure of two retries at 60-second intervals is unchanged\nEffective date | 1 April 2026\nReason for change | Analysis of the 2025 charger fleet showed that three occurrences frequently reflected transient cable-seating issues that resolved on retry. The higher threshold reduced unnecessary connector maintenance without increasing unresolved faults\nIs the historical value still applicable? | Yes, for events recorded before 1 April 2026. Connector maintenance decisions taken under the threshold of three remain valid and are not reversed. Events from 1 April 2026 onward use the threshold of five\n\nCHG-005: Paper stock count sheets deprecated\n\nAttribute | Detail\nDocument and section | MMT-INV-003, version 2.2, Section 7; confirmed in version 2.3, Section 7\nPrevious value | Stock counts could be recorded on paper form INV-FORM-PAPER and later entered into the system\nUpdated value | Paper count sheets are deprecated. All counts are recorded on handheld scanners that write directly to the inventory system\nEffective date | 15 January 2026\nReason for change | Transcription errors on paper sheets were the leading cause of inventory variances in 2025. Direct scanning removed the transcription step\nIs the historical value still applicable? | No. Count sheets created before 15 January 2026 are retained as records, but any reference to INV-FORM-PAPER in training or procedure material is superseded and should be removed"
+    ],
+    "response": "The transcript must be securely deleted no later than 18 months after the ticket’s closure date—by 15 January 2028 (unless a legal hold applies) [MMT-SEC-005 | 6] and [MMT-CHG-006 | 3].",
+    "reference": "The transcript was created after 1 June 2026, so the 18-month period under version 3.1 applies. It must be deleted 18 months after ticket closure, which is by 15 January 2028.",
+    "expected_source_documents": [
+      "MMT-SEC-005 v3.1, Section 6",
+      "MMT-CHG-006 v1.6, CHG-003"
+    ],
+    "evidence_status": "GROUNDED",
+    "authorized_chunk_count": 5,
+    "cited_metadata": [
+      {
+        "document_id": "MMT-SEC-005",
+        "section": "6",
+        "access_level": "CONFIDENTIAL",
+        "allowed_roles": "Security Officer,Chief Information Security Officer,Platform Engineer,System Administrator,Auditor,Department Lead,HR Partner"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "4",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      },
+      {
+        "document_id": "MMT-CSB-004",
+        "section": "8",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Support Agent,Support Lead,Billing Analyst,Billing Manager,Finance Controller,Customer Success Manager,Department Lead"
+      },
+      {
+        "document_id": "MMT-CHG-006",
+        "section": "3",
+        "access_level": "INTERNAL",
+        "allowed_roles": "Policy Owner,Department Lead,Auditor,Legal and Compliance Officer,Security Officer,Finance Controller,Procurement Manager,Customer Support Lead"
+      }
+    ],
+    "provider_url": "https://api.groq.com/openai/v1/chat/completions",
+    "latency_ms": 2320.05
+  }
+]

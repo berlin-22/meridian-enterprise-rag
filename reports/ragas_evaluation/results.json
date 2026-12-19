@@ -1,0 +1,199 @@
+{
+  "judge_model": "openai/gpt-oss-20b",
+  "ragas_scores": [
+    {
+      "question_id": "EVAL-SEM-001",
+      "category": "semantic_retrieval",
+      "role_used": "FINANCE_CONTROLLER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8434,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-SEM-002",
+      "category": "semantic_retrieval",
+      "role_used": "FLEET_ANALYST",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7407,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-SEM-003",
+      "category": "semantic_retrieval",
+      "role_used": "SUPPORT_AGENT",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6812,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-SEM-004",
+      "category": "semantic_retrieval",
+      "role_used": "PROCUREMENT_OFFICER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5413,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-SEM-005",
+      "category": "semantic_retrieval",
+      "role_used": "SUPPORT_AGENT",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8192,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-KEY-001",
+      "category": "exact_keyword_identifier",
+      "role_used": "CHARGING_ENGINEER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7845,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-KEY-002",
+      "category": "exact_keyword_identifier",
+      "role_used": "MAINTENANCE_LEAD",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 0.8333,
+      "answer_relevancy": 0.8671,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-KEY-003",
+      "category": "exact_keyword_identifier",
+      "role_used": "PROCUREMENT_OFFICER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-KEY-004",
+      "category": "exact_keyword_identifier",
+      "role_used": "FLEET_ANALYST",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.4597,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-KEY-005",
+      "category": "exact_keyword_identifier",
+      "role_used": "PROCUREMENT_OFFICER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5212,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-META-002",
+      "category": "metadata_filtering_access_control",
+      "role_used": "BILLING_MANAGER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8882,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-META-003",
+      "category": "metadata_filtering_access_control",
+      "role_used": "SUPPORT_AGENT",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8636,
+      "context_precision": null,
+      "context_recall": 0.5
+    },
+    {
+      "question_id": "EVAL-META-004",
+      "category": "metadata_filtering_access_control",
+      "role_used": "SECURITY_OFFICER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8586,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-META-005",
+      "category": "metadata_filtering_access_control",
+      "role_used": "PROCUREMENT_OFFICER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.7255,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-MULTI-001",
+      "category": "multi_document_reasoning",
+      "role_used": "PLATFORM_ENGINEER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.7607,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-MULTI-002",
+      "category": "multi_document_reasoning",
+      "role_used": "WAREHOUSE_SUPERVISOR",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7808,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-MULTI-003",
+      "category": "multi_document_reasoning",
+      "role_used": "SUPPORT_LEAD",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7388,
+      "context_precision": null,
+      "context_recall": 1.0
+    },
+    {
+      "question_id": "EVAL-MULTI-004",
+      "category": "multi_document_reasoning",
+      "role_used": "SECURITY_OFFICER",
+      "evidence_status": "GROUNDED",
+      "faithfulness": 0.8,
+      "answer_relevancy": 0.6977,
+      "context_precision": null,
+      "context_recall": 1.0
+    }
+  ],
+  "refusal_checks": [
+    {
+      "question_id": "EVAL-META-001",
+      "category": "metadata_filtering_access_control",
+      "role_used": "SUPPORT_AGENT",
+      "evidence_status": "INSUFFICIENT_EVIDENCE",
+      "authorized_chunk_count": 5,
+      "refused_properly": true,
+      "access_control_leakage": false,
+      "passed": true,
+      "leak_reasons": [],
+      "response_preview": "No. The manual’s allowed‑roles list does not include Customer Support Agents, so they are not authorized to view the battery and charger diagnostic threshold values. [MMT-FLT-002 | General]"
+    }
+  ]
+}

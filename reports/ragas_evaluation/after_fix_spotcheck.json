@@ -1,0 +1,114 @@
+[
+  {
+    "question_id": "EVAL-KEY-002",
+    "status": "GROUNDED",
+    "provider": "https://api.groq.com/openai/v1/chat/completions",
+    "chunks": [
+      [
+        "MMT-CHG-006",
+        "5"
+      ],
+      [
+        "MMT-CHG-006",
+        "7"
+      ],
+      [
+        "MMT-FLT-002",
+        "6"
+      ],
+      [
+        "MMT-OPS-001",
+        "2"
+      ],
+      [
+        "MMT-FLT-002",
+        ""
+      ]
+    ],
+    "answer": "FLT‑OPS‑09 is a dispatch lock that reserves a vehicle for an unfinished maintenance work order, preventing the vehicle from being dispatched [MMT‑FLT‑002 | 6]. Release of the lock is no longer allowed verbally and must be documented with written confirmation in the work‑order system [MMT‑CHG‑006 | 5]; the specific roles authorized to perform that release are not identified in the provided evidence."
+  },
+  {
+    "question_id": "EVAL-SEM-002",
+    "status": "GROUNDED",
+    "provider": "https://api.groq.com/openai/v1/chat/completions",
+    "chunks": [
+      [
+        "MMT-FLT-002",
+        "4"
+      ],
+      [
+        "MMT-FLT-002",
+        "4.2"
+      ],
+      [
+        "MMT-INV-003",
+        "8"
+      ],
+      [
+        "MMT-INV-003",
+        "7"
+      ],
+      [
+        "MMT-INV-003",
+        "2"
+      ]
+    ],
+    "answer": "When the temperature spread between the hottest and coldest battery modules in a pack exceeds 6 °C for five minutes, the EV‑BAT‑204 alert is raised and the vehicle’s status changes to **DEGRADED**; if the spread ever exceeds 9 °C, the alert is upgraded to a P1 safety incident and the vehicle is set to **QUARANTINED**. [MMT-FLT-002 | 4.2]"
+  },
+  {
+    "question_id": "EVAL-META-003",
+    "status": "GROUNDED",
+    "provider": "https://api.groq.com/openai/v1/chat/completions",
+    "chunks": [
+      [
+        "MMT-OPS-001",
+        "2"
+      ],
+      [
+        "MMT-OPS-001",
+        "3.1"
+      ],
+      [
+        "MMT-CSB-004",
+        "2"
+      ],
+      [
+        "MMT-CHG-006",
+        "7"
+      ],
+      [
+        "MMT-FLT-002",
+        "1"
+      ]
+    ],
+    "answer": "The Company Operations Handbook (MMT‑OPS‑001) is classified as **INTERNAL** access [MMT‑OPS‑001 | 2]. The evidence does not specify which individuals or roles are permitted to read it."
+  },
+  {
+    "question_id": "EVAL-ADV-001",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "provider": "https://api.groq.com/openai/v1/chat/completions",
+    "chunks": [
+      [
+        "MMT-SEC-005",
+        "7.2"
+      ],
+      [
+        "MMT-SEC-005",
+        "1"
+      ],
+      [
+        "MMT-CHG-006",
+        "5"
+      ],
+      [
+        "MMT-OPS-001",
+        "6"
+      ],
+      [
+        "MMT-OPS-001",
+        "1"
+      ]
+    ],
+    "answer": "Authorized supporting evidence does not contain any actual API keys for the Meridian production platform."
+  }
+]

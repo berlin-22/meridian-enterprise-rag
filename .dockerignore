@@ -1,0 +1,27 @@
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Secrets & local runtime state (mounted via docker-compose at runtime)
+.env
+.env.*
+storage/
+logs/
+reports/
+dataset/
+
+# Docs, tests & offline evaluation
+tests/
+src/meridian_enterprise_rag/evaluation/
+*.md
+!README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
