@@ -31,3 +31,10 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Next.js web frontend
+web/node_modules/
+web/.next/
+web/out/
+web/*.tsbuildinfo
+web/.env*.local

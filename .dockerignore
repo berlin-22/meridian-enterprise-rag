@@ -15,7 +15,14 @@ __pycache__
 storage/
 logs/
 reports/
-dataset/
+web/
+deploy/
+
+# Only include fictional Meridian .docx manuals from dataset/raw
+dataset/*
+!dataset/raw/
+dataset/raw/*
+!dataset/raw/*.docx
 
 # Docs, tests & offline evaluation
 tests/
@@ -25,3 +32,4 @@ src/meridian_enterprise_rag/evaluation/
 Dockerfile
 docker-compose.yml
 .dockerignore
+render.yaml

@@ -131,8 +131,24 @@ class VectorStore:
             include=["documents", "metadatas", "embeddings"],
         )
         snapshot_ids = list(snapshot.get("ids") or [])
-
-        self.clear()
+        raw_snapshot_embeddings = snapshot.get("embeddings")
+        incoming_dim = len(embeddings[0])
+        existing_dim = (
+            len(raw_snapshot_embeddings[0])
+            if raw_snapshot_embeddings is not None and len(raw_snapshot_embeddings) > 0
+            else None
+        )
+        recreated = False
+        if existing_dim is not None and existing_dim != incoming_dim:
+            # Chroma locks HNSW dimensionality per collection; recreate on dimension change.
+            self.client.delete_collection(name=settings.chroma_collection_name)
+            self.collection = self.client.get_or_create_collection(
+                name=settings.chroma_collection_name,
+                metadata={"hnsw:space": "cosine"},
+            )
+            recreated = True
+        else:
+            self.clear()
 
         try:
             self.upsert_chunks(chunks, embeddings)
@@ -146,15 +162,21 @@ class VectorStore:
                 )
         except Exception:
             if snapshot_ids:
-                # Restore previous corpus if rebuild failed after clear().
-                self.clear()
-                raw_embeddings = snapshot.get("embeddings")
+                # Restore previous corpus if rebuild failed after clear/recreate.
+                if recreated:
+                    self.client.delete_collection(name=settings.chroma_collection_name)
+                    self.collection = self.client.get_or_create_collection(
+                        name=settings.chroma_collection_name,
+                        metadata={"hnsw:space": "cosine"},
+                    )
+                else:
+                    self.clear()
                 restored_embeddings = (
                     [
                         emb.tolist() if hasattr(emb, "tolist") else emb
-                        for emb in raw_embeddings
+                        for emb in raw_snapshot_embeddings
                     ]
-                    if raw_embeddings is not None
+                    if raw_snapshot_embeddings is not None
                     else None
                 )
                 self.collection.upsert(

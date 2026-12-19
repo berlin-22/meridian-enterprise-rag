@@ -5,6 +5,7 @@ on:
     branches: [main, master]
     paths:
       - "src/**"
+      - "dataset/raw/*.docx"
       - "Dockerfile"
       - ".dockerignore"
       - "pyproject.toml"
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "dataset/raw/*.docx"
       - "Dockerfile"
       - ".dockerignore"
       - "pyproject.toml"

@@ -11,11 +11,11 @@ dependencies = [
     "chromadb>=1.5.9",
     "fastapi>=0.168.0",
     "httpx>=0.28.0",
+    "numpy>=2.0.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "python-docx>=1.2.0",
     "rank-bm25>=0.2.2",
-    "sentence-transformers>=6.3.0",
     "streamlit>=1.68.0",
     "uvicorn[standard]>=0.57.0",
 ]
@@ -33,4 +33,5 @@ dev = [
     "datasets>=5.2.0",
     "openai>=3.74.1",
     "ragas>=0.4.4",
+    "sentence-transformers>=6.3.0",
 ]

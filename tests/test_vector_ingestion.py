@@ -44,8 +44,9 @@ def load_all_chunks(source_dir: Path):
 class TestVectorIngestion(unittest.TestCase):
 
     @unittest.skipUnless(
-        any(settings.source_documents_dir.glob("*.docx")),
-        "External corpus directory not available",
+        any(settings.source_documents_dir.glob("*.docx"))
+        and bool(settings.embedding_api_key or settings.llm_api_key),
+        "External corpus directory and embedding API key required",
     )
     def test_vector_ingestion_into_isolated_temp_store(self):
         chunks = load_all_chunks(settings.source_documents_dir)
@@ -57,7 +58,7 @@ class TestVectorIngestion(unittest.TestCase):
         )
 
         self.assertEqual(len(embeddings), len(chunks))
-        self.assertEqual(len(embeddings[0]), 384)
+        self.assertEqual(len(embeddings[0]), settings.embedding_dimensions)
 
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp_dir:
             with patch.object(settings, "chroma_persist_dir", Path(tmp_dir)):
@@ -115,6 +116,20 @@ class TestVectorIngestion(unittest.TestCase):
                 stack.enter_context(patch.object(settings, "chroma_persist_dir", Path(chroma_tmp)))
                 if hasattr(settings, "chroma_host"):
                     stack.enter_context(patch.object(settings, "chroma_host", None))
+                stack.enter_context(
+                    patch(
+                        "meridian_enterprise_rag.ingestion.pipeline.EmbeddingService",
+                        return_value=type(
+                            "_FakeEmbedder",
+                            (),
+                            {
+                                "embed_documents": staticmethod(
+                                    lambda texts: [[1.0, 0.0, 0.0] for _ in texts]
+                                )
+                            },
+                        )(),
+                    )
+                )
 
                 stored_count = ingest_directory(src_dir)
                 self.assertGreaterEqual(stored_count, 3)
@@ -160,6 +175,57 @@ class TestVectorIngestion(unittest.TestCase):
                 rc_default = main([])
         self.assertEqual(rc_default, 0)
         mock_default_ingest.assert_called_once_with(None)
+
+    def test_replace_chunks_recreates_collection_on_dimension_change(self):
+        from meridian_enterprise_rag.ingestion.chunker import DocumentChunk
+
+        chunk_a = DocumentChunk(
+            chunk_id="c1",
+            document_id="MMT-DIM-1",
+            document_title="Dim Test",
+            section="1",
+            chunk_index=0,
+            text="alpha text",
+            block_types=["paragraph"],
+            source_block_indices=[0],
+            access_level="INTERNAL",
+            department="IT",
+            document_type="Policy",
+            version="1.0",
+            status="Active",
+            effective_date="2026-01-01",
+            allowed_roles=["ALL"],
+            tags=[],
+        )
+        chunk_b = DocumentChunk(
+            chunk_id="c2",
+            document_id="MMT-DIM-1",
+            document_title="Dim Test",
+            section="2",
+            chunk_index=1,
+            text="beta text",
+            block_types=["paragraph"],
+            source_block_indices=[1],
+            access_level="INTERNAL",
+            department="IT",
+            document_type="Policy",
+            version="1.0",
+            status="Active",
+            effective_date="2026-01-01",
+            allowed_roles=["ALL"],
+            tags=[],
+        )
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp_dir:
+            with patch.object(settings, "chroma_persist_dir", Path(tmp_dir)), patch.object(
+                settings, "chroma_host", None
+            ):
+                store = VectorStore()
+                store.replace_chunks([chunk_a], [[1.0, 0.0, 0.0]])
+                self.assertEqual(store.count(), 1)
+                store.replace_chunks([chunk_b], [[0.0, 1.0, 0.0, 0.0, 0.0]])
+                self.assertEqual(store.count(), 1)
+                sample = store.get_sample(limit=1)
+                self.assertEqual(sample["ids"], ["c2"])
 
 
 if __name__ == "__main__":

@@ -38,6 +38,18 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
+        if settings.auto_ingest_on_startup:
+            from meridian_enterprise_rag.ingestion.pipeline import ingest_directory
+            from meridian_enterprise_rag.retrieval.vector_store import VectorStore
+
+            store = VectorStore()
+            if store.count() == 0 and any(settings.source_documents_dir.glob("*.docx")):
+                logger.info(
+                    "Vector store empty on startup; ingesting from %s",
+                    settings.source_documents_dir,
+                )
+                stored = ingest_directory(settings.source_documents_dir)
+                logger.info("Auto-ingestion completed: %d chunks stored.", stored)
         if should_warmup:
             override = application.dependency_overrides.get(get_answer_generator)
             if override is not None:

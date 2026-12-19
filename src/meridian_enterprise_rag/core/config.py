@@ -27,7 +27,12 @@ class Settings(BaseSettings):
     api_auth_token: str | None = None
     rate_limit_per_minute: int = 60
 
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_model: str = "gemini-embedding-001"
+    embedding_dimensions: int = 768
+    embedding_api_key: str | None = None
+    embedding_base_url: str | None = None
+    embedding_timeout_seconds: float = 30.0
+    auto_ingest_on_startup: bool = False
 
     source_documents_dir: Path = Path("dataset/raw")
 
