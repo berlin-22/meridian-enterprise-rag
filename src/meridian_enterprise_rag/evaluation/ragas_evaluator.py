@@ -28,6 +28,7 @@ from meridian_enterprise_rag.retrieval.hybrid_retriever import HybridRetriever
 
 DEFAULT_DATASET_PATH = Path(settings.evaluation_dataset_path)
 DEFAULT_OUTPUT_DIR = Path("reports/ragas_evaluation")
+DEFAULT_EVAL_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 def _format_retrieved_contexts(chunks: list[Any], principal: Any) -> list[str]:
@@ -195,6 +196,7 @@ def _build_ragas_judges(
     max_tokens: int | None = None,
     md_json: bool = False,
     judge_provider: str = "llm",
+    eval_embedding_model: str = DEFAULT_EVAL_EMBEDDING_MODEL,
 ):
     """Build RAGAS LLM judge (OpenAI-compatible LLM_* or Groq) + local HuggingFace embeddings."""
     import instructor
@@ -231,7 +233,7 @@ def _build_ragas_judges(
         **llm_kwargs,
     )
     evaluator_embeddings = HuggingFaceEmbeddings(
-        model=settings.embedding_model,
+        model=eval_embedding_model,
         normalize_embeddings=True,
     )
     return evaluator_llm, evaluator_embeddings, model_name
@@ -273,7 +275,8 @@ def _render_report(
         "# Meridian Enterprise RAG — RAGAS Evaluation Report",
         "",
         f"- **Judge LLM:** `{judge_model}` (via OpenAI-compatible API)",
-        f"- **Embeddings:** `{settings.embedding_model}` (local)",
+        f"- **Retrieval Embeddings:** `{settings.embedding_model}`",
+        f"- **Evaluator Embeddings:** `{DEFAULT_EVAL_EMBEDDING_MODEL}` (local, apples-to-apples with v2)",
         f"- **Answerable questions scored with RAGAS:** {len(ragas_rows)}",
         f"- **Refusal / RBAC questions checked separately:** {len(refusal_rows)}",
         "",

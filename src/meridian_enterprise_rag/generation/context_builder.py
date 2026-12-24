@@ -67,10 +67,25 @@ def build_context(
         section = meta.get("section") or "General"
         access_level = meta.get("access_level") or "UNKNOWN"
 
-        header = (
-            f"[Evidence {idx} | doc_id={doc_id} | title={doc_title} | "
-            f"section={section} | access_level={access_level}]"
-        )
+        header_parts = [
+            f"Evidence {idx}",
+            f"doc_id={doc_id}",
+            f"title={doc_title}",
+            f"section={section}",
+            f"access_level={access_level}",
+        ]
+        if meta.get("allowed_roles"):
+            header_parts.append(f"allowed_roles={meta['allowed_roles']}")
+        if meta.get("department"):
+            header_parts.append(f"department={meta['department']}")
+        if meta.get("version"):
+            header_parts.append(f"version={meta['version']}")
+        if meta.get("status"):
+            header_parts.append(f"status={meta['status']}")
+        if meta.get("effective_date"):
+            header_parts.append(f"effective_date={meta['effective_date']}")
+
+        header = "[" + " | ".join(header_parts) + "]"
         body = (chunk.text or "").strip()
         block = f"{header}\n{body}"
 

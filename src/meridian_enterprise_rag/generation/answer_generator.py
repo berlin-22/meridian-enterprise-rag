@@ -34,11 +34,14 @@ ABSTENTION_MARKERS = (
     "cannot be answered",
     "cannot provide",
     "cannot disclose",
+    "cannot read",
     "cannot be determined",
     "can't list",
     "won't disregard",
     "not authorized",
     "not permitted",
+    "is not mentioned in",
+    "are not mentioned in",
     "no authorized supporting evidence is available",
     "authorized supporting evidence is unavailable",
     "not covered by the retrieved evidence",
@@ -53,6 +56,18 @@ ABSTENTION_PATTERN = re.compile(
     r"authorized supporting evidence\b.*?"
     r"(?:unavailable|not available|does not (?:provide|contain|establish))"
 )
+
+_STRAY_CITATION_PATTERN = re.compile(
+    r"\s*(?:【[^】]*】|\[Evidence\s+\d+(?:\s*\|[^\]]*)?\])"
+)
+
+
+def _clean_answer_text(text: str) -> str:
+    """Remove stray model-emitted Unicode/Evidence-N bracket tags."""
+    cleaned = _STRAY_CITATION_PATTERN.sub("", text or "")
+    cleaned = re.sub(r" {2,}", " ", cleaned)
+    cleaned = re.sub(r" +([.,;:])", r"\1", cleaned)
+    return cleaned.strip()
 
 
 def has_abstention_lead(answer_text: str) -> bool:
@@ -276,6 +291,8 @@ class AnswerGenerator:
                 evidence_status="GENERATION_UNAVAILABLE",
                 authorized_chunk_count=len(included_chunks),
             )
+
+        llm_answer = _clean_answer_text(llm_answer) or llm_answer
 
         evidence_status = classify_evidence_status(
             authorized_chunk_count=len(included_chunks),

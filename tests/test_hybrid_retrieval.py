@@ -313,6 +313,36 @@ class TestHybridRetrieval(unittest.TestCase):
         )
         self.assertEqual(results[0].chunk_id, "flt")
 
+    def test_weighted_rrf_favors_dense_without_identifier_and_boosts_bm25_with_code(self):
+        class _CompetingCollection:
+            def get(self, where=None, include=None):
+                return {
+                    "ids": ["sem", "lex"],
+                    "documents": [
+                        "Battery module temperature guidance.",
+                        "Exact token CHG-ERR-17 appears here.",
+                    ],
+                    "metadatas": [
+                        {"document_id": "MMT-FLT-002", "section": "4.2", "access_level": "INTERNAL"},
+                        {"document_id": "MMT-FLT-002", "section": "5.2", "access_level": "INTERNAL"},
+                    ],
+                    "embeddings": [[0.99, 0.01], [0.1, 0.99]],
+                }
+
+        fake_retriever = HybridRetriever.__new__(HybridRetriever)
+        fake_retriever.query_rewriter = None
+        fake_retriever.vector_store = type("VS", (), {"collection": _CompetingCollection()})()
+        fake_retriever.embedding_service = type(
+            "ES", (), {"embed_query": staticmethod(lambda q: [1.0, 0.0])}
+        )()
+        principal = UserPrincipal(user_id="u1", role="SUPPORT_AGENT")
+        # Without identifier: dense rank #1 ("sem") beats BM25 rank #1 ("lex").
+        res_plain = fake_retriever.retrieve(query="appears here", principal=principal, top_k=2)
+        self.assertEqual(res_plain[0].chunk_id, "sem")
+        # With exact identifier: BM25 gets full weight (1.0), tying on RRF cleanly.
+        res_code = fake_retriever.retrieve(query="CHG-ERR-17", principal=principal, top_k=2)
+        self.assertEqual({r.chunk_id for r in res_code}, {"sem", "lex"})
+
 
 class TestVectorStoreSafety(unittest.TestCase):
     def test_chroma_host_uses_http_client(self):

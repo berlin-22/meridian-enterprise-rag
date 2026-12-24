@@ -285,7 +285,11 @@ class HybridRetriever:
             reverse=True,
         )
 
-        # 3. Reciprocal Rank Fusion (RRF)
+        # 3. Weighted Reciprocal Rank Fusion (RRF): prioritize dense embeddings
+        # while giving BM25 full weight when exact identifiers (e.g. CHG-ERR-17) appear.
+        has_identifier = bool(re.search(r"[A-Z]{2,}-[A-Z0-9]{2,}", retrieval_query))
+        dense_weight = 1.0
+        bm25_weight = 1.0 if has_identifier else 0.5
         rrf_scores: dict[str, float] = {}
         result_data: dict[str, dict[str, Any]] = {}
         rrf_constant = 60
@@ -293,14 +297,14 @@ class HybridRetriever:
         for rank, index in enumerate(bm25_order, start=1):
             chunk = authorized_chunks[index]
             chunk_id = chunk["chunk_id"]
-            rrf_scores[chunk_id] = rrf_scores.get(chunk_id, 0.0) + 1.0 / (
+            rrf_scores[chunk_id] = rrf_scores.get(chunk_id, 0.0) + bm25_weight / (
                 rrf_constant + rank
             )
 
         for rank, (index, similarity) in enumerate(semantic_order, start=1):
             chunk = authorized_chunks[index]
             chunk_id = chunk["chunk_id"]
-            rrf_scores[chunk_id] = rrf_scores.get(chunk_id, 0.0) + 1.0 / (
+            rrf_scores[chunk_id] = rrf_scores.get(chunk_id, 0.0) + dense_weight / (
                 rrf_constant + rank
             )
             result_data[chunk_id] = {
